@@ -460,19 +460,30 @@ button {
   cursor: pointer;
 }
 
-.hero-frame img {
+.hero-img-layer {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.55s var(--ease), opacity 0.25s ease;
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity 0.65s var(--ease), transform 6s linear;
+  pointer-events: none;
 }
 
-.hero-frame:hover img {
-  transform: scale(1.03);
+.hero-img-layer.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hero-stage.is-playing .hero-img-layer.is-visible {
+  transform: scale(1.045);
 }
 
 .hero-frame-badge {
   position: absolute;
+  z-index: 2;
   top: 0;
   left: 0;
   right: 0;
@@ -537,22 +548,49 @@ button {
 
 .hero-pips {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(24px, 1fr));
   gap: 0.4rem;
   padding-top: 0.65rem;
 }
 
 .hero-pip {
+  position: relative;
   height: 4px;
   border: 0;
   padding: 0;
   background: var(--border-soft);
+  overflow: hidden;
   transition: background-color 0.2s ease;
 }
 
-.hero-pip.is-active,
-.hero-pip:hover {
+.hero-pip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.hero-pip.is-done::after {
+  transform: scaleX(1);
+}
+
+.hero-pip.is-active::after {
+  transform: scaleX(1);
+}
+
+.hero-stage.is-playing .hero-pip.is-active::after {
+  animation: swiss-progress var(--hero-duration, 5500ms) linear forwards;
+}
+
+.hero-stage.is-hovered .hero-pip.is-active::after {
+  animation-play-state: paused;
+}
+
+@keyframes swiss-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
 /* Stats strip */
@@ -1116,8 +1154,8 @@ button {
 
 .design-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
 }
 
 .design-card {
@@ -2583,5 +2621,335 @@ button {
 
   .change-badge {
     justify-self: start;
+  }
+}
+
+/* ============================================================================
+   UPGRADED EXHIBITION SLIDESHOWS & CINEMA LIGHTBOX FILMSTRIP
+   ============================================================================ */
+.section-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.view-switcher-dark {
+  border-color: var(--dark-border);
+}
+
+.view-switcher-dark .view-btn {
+  color: var(--dark-ink);
+}
+
+.view-switcher-dark .view-btn.is-active {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Inline Swiss Exhibition Slideshow Stage (Photography & Graphic Design) */
+.inline-slideshow {
+  border: 2px solid var(--border);
+  background: var(--surface-elevated);
+}
+
+.inline-slideshow-dark {
+  border-color: var(--dark-border);
+  background: var(--dark-surface);
+  color: var(--dark-ink);
+}
+
+.show-progress-track {
+  height: 3px;
+  background: var(--border-soft);
+  overflow: hidden;
+}
+
+.inline-slideshow-dark .show-progress-track {
+  background: rgba(244, 243, 238, 0.14);
+}
+
+.show-progress-bar {
+  height: 100%;
+  width: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.show-progress-bar.is-running {
+  animation: swiss-progress var(--show-duration, 5000ms) linear forwards;
+}
+
+.show-stage {
+  position: relative;
+  aspect-ratio: 16 / 9.2;
+  max-height: 68vh;
+  background: #0b0b0b;
+  overflow: hidden;
+  border-bottom: 1.5px solid var(--border);
+  cursor: pointer;
+}
+
+.inline-slideshow-dark .show-stage {
+  border-bottom-color: var(--dark-border);
+}
+
+.show-img-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: clamp(0.6rem, 1.8vw, 1.5rem);
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.55s var(--ease);
+  pointer-events: none;
+}
+
+.show-img-layer.is-visible {
+  opacity: 1;
+}
+
+.show-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  background: rgba(14, 14, 14, 0.78);
+  border: 1px solid rgba(244, 243, 238, 0.28);
+  color: #f4f3ee;
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.show-arrow:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.show-arrow-prev { left: 0.9rem; }
+.show-arrow-next { right: 0.9rem; }
+
+.show-deck {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  padding: 1.1rem 1.25rem;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.inline-slideshow-dark .show-deck {
+  border-bottom-color: var(--dark-border);
+}
+
+.show-deck-info {
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+.show-title {
+  margin: 0.25rem 0 0.2rem;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.show-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  max-width: 68ch;
+}
+
+.inline-slideshow-dark .show-desc {
+  color: var(--dark-muted);
+}
+
+.show-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.show-ctrl-btn {
+  padding: 0.48rem 0.78rem;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.show-ctrl-btn:hover,
+.show-ctrl-btn.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.inline-slideshow-dark .show-ctrl-btn {
+  border-color: var(--dark-border);
+  color: var(--dark-ink);
+}
+
+/* Scrollable Swiss Filmstrip */
+.show-filmstrip {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.85rem 1.1rem;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+}
+
+.filmstrip-thumb {
+  position: relative;
+  flex: 0 0 88px;
+  height: 60px;
+  padding: 0;
+  border: 2px solid transparent;
+  background: #101010;
+  overflow: hidden;
+  opacity: 0.55;
+  transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease);
+}
+
+.filmstrip-thumb:hover {
+  opacity: 0.9;
+}
+
+.filmstrip-thumb.is-active {
+  opacity: 1;
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.filmstrip-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Cinema Lightbox Upgrades */
+.lightbox-progress-track {
+  height: 3px;
+  background: rgba(244, 243, 238, 0.14);
+  overflow: hidden;
+}
+
+.lightbox-progress-bar {
+  height: 100%;
+  width: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.lightbox-progress-bar.is-running {
+  animation: swiss-progress var(--lb-duration, 5000ms) linear forwards;
+}
+
+.lightbox-top-left {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.lightbox-ctrl-btn {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid rgba(244, 243, 238, 0.3);
+  background: transparent;
+  color: #f4f3ee;
+}
+
+.lightbox-ctrl-btn:hover,
+.lightbox-ctrl-btn.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.lightbox-figure {
+  position: relative;
+  width: 100%;
+  height: min(56vh, 560px);
+  display: grid;
+  place-items: center;
+  background: #080808;
+  border: 1px solid rgba(244, 243, 238, 0.16);
+  overflow: hidden;
+}
+
+.lightbox-img-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0.5rem;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.45s var(--ease);
+  pointer-events: none;
+  border: 0 !important;
+  background: transparent !important;
+  max-height: none !important;
+}
+
+.lightbox-img-layer.is-visible {
+  opacity: 1;
+}
+
+.lightbox-strip {
+  display: flex;
+  gap: 0.45rem;
+  padding-top: 0.5rem;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+}
+
+.lightbox-strip .filmstrip-thumb {
+  flex: 0 0 72px;
+  height: 48px;
+}
+
+@media (max-width: 1080px) {
+  .design-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 780px) {
+  .design-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .show-stage {
+    aspect-ratio: 4 / 3;
+  }
+
+  .show-arrow {
+    width: 38px;
+    height: 38px;
+  }
+
+  .lightbox-figure {
+    height: min(46vh, 380px);
   }
 }

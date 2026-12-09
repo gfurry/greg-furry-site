@@ -16,10 +16,40 @@
  */
 
 window.SITE_DATA = {
-  siteVersion: "v1.3.0",
+  siteVersion: "v1.4.0",
 
   /* Complete revision ledger displayed on versions.html */
   changelog: [
+    {
+      version: "v1.4.0",
+      date: "DEC 09, 2026",
+      title: "Expanded 40-Photo Flickr Archive, 8 Design Plates & Cinematic Slideshows",
+      summary:
+        "Took a second pass through Greg’s Flickr albums to add 5 new verified photographs to every photography section (+25 photos) and 5 more graphic design pieces (+5 plates), paired with upgraded crossfade and filmstrip slideshows across the site.",
+      tags: ["40 PHOTOS", "8 DESIGNS", "SLIDESHOWS"],
+      changes: [
+        {
+          type: "FEATURE",
+          text: "Added 25 new verified Flickr photographs (5 per section across Landscapes & Travel, Night & Weather, Minimal & B&W, Cycling & Sailing, and Machines & Life) — expanding the Photography archive from 15 to 40 curated frames."
+        },
+        {
+          type: "FEATURE",
+          text: "Added 5 more visual Graphic Design pieces from the Portfolio and Excelisys Logos albums (Spin Zone 2016 Jersey, Split the Mitten, Melting Mann Trail Maps, GF Monogram, and eXcelisys Logo Study) — expanding the dark exhibition showcase to 8 plates."
+        },
+        {
+          type: "FEATURE",
+          text: "Upgraded Hero showcase to an 8-slide dual-layer crossfade slideshow with auto-play, animated Signal Red progress pips, play/pause toggle, subtle Ken Burns motion, and mobile swipe support."
+        },
+        {
+          type: "FEATURE",
+          text: "Added inline SLIDESHOW mode (with scrollable thumbnail filmstrip, auto-play, speed selector, and fullscreen launch) to both Photography (filterable by category) and Graphic Design."
+        },
+        {
+          type: "DESIGN",
+          text: "Upgraded the full-screen Lightbox into a cinema slideshow player with Play/Pause (Spacebar), adjustable pace (4s / 6s / 8s), live progress bar, auto-scrolling bottom filmstrip, next-frame preloading, and touch swipe."
+        }
+      ]
+    },
     {
       version: "v1.3.0",
       date: "DEC 09, 2026",
@@ -178,7 +208,7 @@ window.SITE_DATA = {
     ]
   },
 
-  /* Featured hero showcase — cycles through signature photography & graphic design */
+  /* Featured hero showcase — 8 signature crossfade slides across photography & graphic design */
   heroSlides: [
     {
       index: "01",
@@ -209,12 +239,48 @@ window.SITE_DATA = {
     },
     {
       index: "04",
+      title: "Maxinkuckee Sunset",
+      category: "NIGHT & WEATHER · LAKE LIFE",
+      year: "CULVER, IN",
+      image: "https://live.staticflickr.com/127/339023787_59eed1a00a_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/339023787/",
+      caption: "Warm twilight glow settling across Lake Maxinkuckee after a day on the water."
+    },
+    {
+      index: "05",
+      title: "2013 Cyclocross World Championships",
+      category: "CYCLING · LOUISVILLE, KY",
+      year: "2013",
+      image: "https://live.staticflickr.com/8515/8445773289_1ccac8272d_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/8445773289/",
+      caption: "Snow falling at the UCI Cyclocross Worlds finish gantry, framed through a raised cowbell."
+    },
+    {
+      index: "06",
+      title: "Telluride 2022",
+      category: "MOUNTAINS · COLORADO",
+      year: "2022",
+      image: "https://live.staticflickr.com/65535/51877092682_ec5fa755d9_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/51877092682/",
+      caption: "High-country light across the San Juan Mountains around Telluride."
+    },
+    {
+      index: "07",
       title: "South Bend at night",
       category: "LONG EXPOSURE · BLUE HOUR",
       year: "MICHIANA",
       image: "https://live.staticflickr.com/1200/1383317168_586af254e9_b.jpg",
       sourceUrl: "https://www.flickr.com/photos/gfurry/1383317168/",
       caption: "Blue-hour light trails and skyline reflections over the St. Joseph River."
+    },
+    {
+      index: "08",
+      title: "1999 Mazda Miata MX-5",
+      category: "AUTOMOTIVE · BACKROADS",
+      year: "2017",
+      image: "https://live.staticflickr.com/4368/37276736505_9c00d2e0e6_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/37276736505/",
+      caption: "Clean three-quarter study of the ’99 Miata out on quiet Northern Indiana roads."
     }
   ],
 
@@ -469,6 +535,386 @@ window.SITE_DATA = {
       source: "Flickr",
       description:
         "Shallow-depth-of-field study of Uncle Wally's vintage Nikon S3 rangefinder and Zeiss Sonnar lens."
+    },
+    /* --- SECOND FLICKR PASS: +5 LANDSCAPES & TRAVEL --- */
+    {
+      id: "glacier-ridge-2023",
+      title: "Glacier 2023 — Alpine Ridge",
+      category: "landscapes",
+      categoryLabel: "ALPINE LANDSCAPE",
+      album: "Glacier 2023",
+      year: "2023",
+      location: "Glacier National Park, MT",
+      orientation: "wide",
+      image: "https://live.staticflickr.com/65535/53194893736_0a74a7a03a_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/53194893736/",
+      source: "Flickr",
+      description:
+        "Crisp widescreen frame across Glacier’s high-country ridges and glacial valleys under clear Montana sky."
+    },
+    {
+      id: "telluride-2022-peaks",
+      title: "Telluride 2022",
+      category: "landscapes",
+      categoryLabel: "MOUNTAINS · COLORADO",
+      album: "Telluride 2022",
+      year: "2022",
+      location: "Telluride, CO",
+      orientation: "wide",
+      image: "https://live.staticflickr.com/65535/51877092682_ec5fa755d9_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/51877092682/",
+      source: "Flickr",
+      description:
+        "Widescreen San Juan Mountain vista captured during a winter trip to Telluride."
+    },
+    {
+      id: "zion-southwest-pano",
+      title: "Southwest Horizon — Zion & Vegas",
+      category: "landscapes",
+      categoryLabel: "PANORAMA · SOUTHWEST",
+      album: "Las Vegas - Zion 2020",
+      year: "2020",
+      location: "Utah & Nevada",
+      orientation: "wide",
+      image: "https://live.staticflickr.com/65535/50061785671_9be012699d_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/50061785671/",
+      source: "Flickr",
+      description:
+        "Ultra-wide 2.4:1 desert-and-canyon panorama from the 2020 Las Vegas and Zion road trip."
+    },
+    {
+      id: "sun-valley-2021",
+      title: "Sun Valley 2021",
+      category: "landscapes",
+      categoryLabel: "SKIING · IDAHO",
+      album: "Sun Valley 2021",
+      year: "2021",
+      location: "Sun Valley, ID",
+      orientation: "landscape",
+      image: "https://live.staticflickr.com/65535/50869645768_539f319eff_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/50869645768/",
+      source: "Flickr",
+      description:
+        "Bluebird ski-day panorama overlooking snow-dusted slopes in Sun Valley, Idaho."
+    },
+    {
+      id: "eleuthera-coast",
+      title: "Eleuthera Coastline",
+      category: "landscapes",
+      categoryLabel: "COASTAL · TRAVEL",
+      album: "Most interesting",
+      year: "2008",
+      location: "Eleuthera, Bahamas",
+      orientation: "landscape",
+      image: "https://live.staticflickr.com/2019/2162962078_dfdc5b962a_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/2162962078/",
+      source: "Flickr",
+      description:
+        "Sunlit Caribbean island horizon from the Most Interesting archive — vivid turquoise water and clean coastal lines."
+    },
+    /* --- SECOND FLICKR PASS: +5 NIGHT & WEATHER --- */
+    {
+      id: "maxinkuckee-sunset",
+      title: "Maxinkuckee Sunset",
+      category: "night",
+      categoryLabel: "SUNSET · LAKE LIFE",
+      album: "Maxinkuckee Sunsets",
+      year: "2007",
+      location: "Lake Maxinkuckee, IN",
+      orientation: "landscape",
+      image: "https://live.staticflickr.com/127/339023787_59eed1a00a_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/339023787/",
+      source: "Flickr",
+      description:
+        "Golden dusk reflecting across calm evening water on Lake Maxinkuckee in Culver, Indiana."
+    },
+    {
+      id: "downtown-south-bend-dusk",
+      title: "Downtown South Bend",
+      category: "night",
+      categoryLabel: "TWILIGHT · CITYSCAPE",
+      album: "Sunset",
+      year: "2007",
+      location: "South Bend, IN",
+      orientation: "landscape",
+      image: "https://live.staticflickr.com/193/522713353_a71705ab58_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/522713353/",
+      source: "Flickr",
+      description:
+        "Warm sunset light washing across the downtown South Bend skyline at dusk."
+    },
+    {
+      id: "flying-cars-night",
+      title: "Flying cars?",
+      category: "night",
+      categoryLabel: "NIGHT · LONG EXPOSURE",
+      album: "Night Studies",
+      year: "2008",
+      location: "Northern Indiana",
+      orientation: "landscape",
+      image: "https://live.staticflickr.com/3158/2871363250_67eb587b0a_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/2871363250/",
+      source: "Flickr",
+      description:
+        "Experimental after-dark exposure turning headlights and traffic motion into kinetic streaks of light."
+    },
+    {
+      id: "chicago-after-dark",
+      title: "Chicago After Dark",
+      category: "night",
+      categoryLabel: "URBAN NIGHTSCAPE",
+      album: "Chicago Night",
+      year: "2011",
+      location: "Chicago, IL",
+      orientation: "portrait",
+      image: "https://live.staticflickr.com/5086/5328632380_1643c0ae04_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/5328632380/",
+      source: "Flickr",
+      description:
+        "Vertical architectural study of illuminated Chicago skyscrapers rising into the night sky."
+    },
+    {
+      id: "sunset-over-suburbia",
+      title: "Sunset over Suburbia",
+      category: "night",
+      categoryLabel: "DRAMATIC SKY · DUSK",
+      album: "Sunset",
+      year: "2007",
+      location: "Granger, IN",
+      orientation: "portrait",
+      image: "https://live.staticflickr.com/2274/1720111453_15776be7cf_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/1720111453/",
+      source: "Flickr",
+      description:
+        "Towering evening cloudscape glowing amber and crimson over quiet Indiana rooftops."
+    },
+    /* --- SECOND FLICKR PASS: +5 MINIMAL & B&W --- */
+    {
+      id: "winter-bw-wide",
+      title: "Winter",
+      category: "minimal",
+      categoryLabel: "BLACK & WHITE · WIDE",
+      album: "Black & White",
+      year: "2009",
+      location: "Northern Indiana",
+      orientation: "wide",
+      image: "https://live.staticflickr.com/3436/3189429803_e998c73605_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/3189429803/",
+      source: "Flickr",
+      description:
+        "Stark panoramic winter monochrome pared down to snow, dark silhouettes, and crisp negative space."
+    },
+    {
+      id: "sunrise-soccer-field-bw",
+      title: "Sunrise at the soccer field",
+      category: "minimal",
+      categoryLabel: "BLACK & WHITE · ATMOSPHERE",
+      album: "Black & White",
+      year: "2008",
+      location: "Michiana",
+      orientation: "landscape",
+      image: "https://live.staticflickr.com/3037/2994547870_3e976ae9f4_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/2994547870/",
+      source: "Flickr",
+      description:
+        "Early-morning light breaking across an empty pitch rendered in crisp tonal monochrome."
+    },
+    {
+      id: "waiting-for-a-drink",
+      title: "Waiting for a drink",
+      category: "minimal",
+      categoryLabel: "BLACK & WHITE · STILL LIFE",
+      album: "Black & White",
+      year: "2009",
+      location: "Studio / Everyday",
+      orientation: "portrait",
+      image: "https://live.staticflickr.com/3419/3273379298_b63e75c697_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/3273379298/",
+      source: "Flickr",
+      description:
+        "Quiet monochrome study playing with glass reflections, contrast, and shallow depth of field."
+    },
+    {
+      id: "glimpse-of-the-sun",
+      title: "A glimpse of the sun",
+      category: "minimal",
+      categoryLabel: "BLACK & WHITE · LIGHT",
+      album: "Black & White",
+      year: "2008",
+      location: "Northern Indiana",
+      orientation: "landscape",
+      image: "https://live.staticflickr.com/3262/2688991897_ebeb2e0c81_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/2688991897/",
+      source: "Flickr",
+      description:
+        "Dramatic high-contrast monochrome catching rays of sunlight piercing through heavy cloud cover."
+    },
+    {
+      id: "bokeh-berries",
+      title: "Bokeh Berries",
+      category: "minimal",
+      categoryLabel: "FAST GLASS · BOKEH",
+      album: "Bokeh Studies",
+      year: "2008",
+      location: "Nikkor Fast Prime",
+      orientation: "landscape",
+      image: "https://live.staticflickr.com/3058/2573748824_cb9ba497bc_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/2573748824/",
+      source: "Flickr",
+      description:
+        "Razor-thin focus plane isolating textured berries against creamy wide-open Nikkor prime bokeh."
+    },
+    /* --- SECOND FLICKR PASS: +5 CYCLING & SAILING --- */
+    {
+      id: "tk-lawless-cx",
+      title: "TK Lawless Cyclocross",
+      category: "sports",
+      categoryLabel: "CYCLOCROSS · NIMBA",
+      album: "Lawless Cyclocross",
+      year: "2010",
+      location: "TK Lawless Park, MI",
+      orientation: "landscape",
+      image: "https://live.staticflickr.com/1054/5112418762_e01630b3e8_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/5112418762/",
+      source: "Flickr",
+      description:
+        "Autumn cyclocross race action through the wooded singletrack and off-camber turns at TK Lawless Park."
+    },
+    {
+      id: "frosted-fat-tire-2018",
+      title: "Frosted Fat Tire Relay 2018",
+      category: "sports",
+      categoryLabel: "FAT BIKE · WINTER RACING",
+      album: "Frosted Fat Tire 2018",
+      year: "2018",
+      location: "Northern Indiana",
+      orientation: "portrait",
+      image: "https://live.staticflickr.com/4664/39794097882_4f3b112012_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/39794097882/",
+      source: "Flickr",
+      description:
+        "Winter fat-bike relay racing in frozen Midwest conditions — oversized tires, cold air, and club energy."
+    },
+    {
+      id: "michiana-cycling-ride",
+      title: "Michiana Cycling",
+      category: "sports",
+      categoryLabel: "CYCLING · TRAILS",
+      album: "Cycling",
+      year: "2019",
+      location: "Michiana",
+      orientation: "landscape",
+      image: "https://live.staticflickr.com/65535/48978067192_6b597e95a8_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/48978067192/",
+      source: "Flickr",
+      description:
+        "Out on two wheels across local Michiana roads and trails."
+    },
+    {
+      id: "sunfish-regatta-07",
+      title: "Sunfish Regatta 07",
+      category: "sports",
+      categoryLabel: "SAILING · MYC",
+      album: "Sunfish Regatta 07",
+      year: "2007",
+      location: "Lake Maxinkuckee, IN",
+      orientation: "landscape",
+      image: "https://live.staticflickr.com/1055/869942903_8e5f3ae0e2_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/869942903/",
+      source: "Flickr",
+      description:
+        "Tight Sunfish fleet racing on Lake Maxinkuckee — crisp sails slicing across summer chop."
+    },
+    {
+      id: "sea-kayaking-with-dad",
+      title: "Sea Kayaking on Spring Break",
+      category: "sports",
+      categoryLabel: "PADDLING · WATER",
+      album: "Sea Kayaking On Spring break with dad",
+      year: "2025",
+      location: "Open Water",
+      orientation: "landscape",
+      image: "https://live.staticflickr.com/65535/54727239144_09c34c7fff_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/54727239144/",
+      source: "Flickr",
+      description:
+        "Spring-break sea kayaking adventure on the water with dad."
+    },
+    /* --- SECOND FLICKR PASS: +5 MACHINES & LIFE --- */
+    {
+      id: "miata-profile-1999",
+      title: "1999 Mazda Miata MX-5 — Road Study",
+      category: "life",
+      categoryLabel: "AUTOMOTIVE · MIATA",
+      album: "1999 Mazda Miata",
+      year: "2017",
+      location: "Northern Indiana",
+      orientation: "landscape",
+      image: "https://live.staticflickr.com/4368/37276736505_9c00d2e0e6_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/37276736505/",
+      source: "Flickr",
+      description:
+        "Clean driver’s-eye view of the ’99 NB Miata out on quiet Midwest backroads."
+    },
+    {
+      id: "classic-cars-study",
+      title: "Classic Cars",
+      category: "life",
+      categoryLabel: "AUTOMOTIVE · CHROME",
+      album: "Classic Cars",
+      year: "2009",
+      location: "Car Show",
+      orientation: "landscape",
+      image: "https://live.staticflickr.com/3118/3648496060_9ab9e44592_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/3648496060/",
+      source: "Flickr",
+      description:
+        "Vintage automotive curves, chrome reflections, and classic coachwork detail."
+    },
+    {
+      id: "folly-rays-of-sunshine",
+      title: "Rays of Sunshine — Folly",
+      category: "life",
+      categoryLabel: "FOLLY · LIGHT & SHADOW",
+      album: "Folly",
+      year: "2016",
+      location: "Home",
+      orientation: "landscape",
+      image: "https://live.staticflickr.com/5505/30477459246_ed2b2ce783_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/30477459246/",
+      source: "Flickr",
+      description:
+        "Folly soaking up warm afternoon sunbeams indoors — square-framed light study."
+    },
+    {
+      id: "folly-stylized-portrait",
+      title: "Folly — Graphic Portrait",
+      category: "life",
+      categoryLabel: "FOLLY · STYLIZED",
+      album: "Folly",
+      year: "2017",
+      location: "Home",
+      orientation: "portrait",
+      image: "https://live.staticflickr.com/4183/33681999564_e648de068a_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/33681999564/",
+      source: "Flickr",
+      description:
+        "Playful graphic-art portrait of Folly blending photography with bold painterly color."
+    },
+    {
+      id: "pathfinder-reflections-365",
+      title: "Pathfinder Reflections (10/365)",
+      category: "life",
+      categoryLabel: "365 PROJECT · REFLECTIONS",
+      album: "365",
+      year: "2008",
+      location: "Daily Challenge",
+      orientation: "portrait",
+      image: "https://live.staticflickr.com/3212/2340265557_1a73daf3f1_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/2340265557/",
+      source: "Flickr",
+      description:
+        "Day 10 of the 365 daily photo project — glossy automotive mirror and sky reflections."
     }
   ],
 
@@ -565,29 +1011,84 @@ window.SITE_DATA = {
       url: "https://www.flickr.com/photos/gfurry/51917361787/",
       description:
         "Typographic ride poster connecting three Northern Indiana trail systems — Bendix Woods, Rum Village, and Potato Creek — with rhythmic route loops and map pins."
+    },
+    {
+      index: "04",
+      title: "Spin Zone 2016 Cycling Jersey",
+      discipline: "APPAREL · CYCLING KIT",
+      client: "Spin Zone Cycling",
+      year: "2016",
+      image: "https://live.staticflickr.com/65535/51917067132_a231e6d1a2_b.jpg",
+      url: "https://www.flickr.com/photos/gfurry/51917067132/",
+      description:
+        "Full front-and-back jersey design study exploring crisp color blocking, sponsor hierarchy, and high-visibility riding geometry."
+    },
+    {
+      index: "05",
+      title: "Split the Mitten",
+      discipline: "EVENT GRAPHICS · POSTER",
+      client: "Regional Ride",
+      year: "PORTFOLIO",
+      image: "https://live.staticflickr.com/65535/51917037892_5a2a43fd80_b.jpg",
+      url: "https://www.flickr.com/photos/gfurry/51917037892/",
+      description:
+        "Bold regional cycling graphic inspired by Michigan trail culture and clean vertical poster layout."
+    },
+    {
+      index: "06",
+      title: "Melting Mann Trail Maps",
+      discipline: "CARTOGRAPHY · RACE MAPS",
+      client: "Melting Mann Gravel",
+      year: "PORTFOLIO",
+      image: "https://live.staticflickr.com/65535/51918124933_9fff1a2176_b.jpg",
+      url: "https://www.flickr.com/photos/gfurry/51918124933/",
+      description:
+        "Clean route cartography and visual wayfinding created for the classic early-spring Melting Mann gravel race."
+    },
+    {
+      index: "07",
+      title: "GF Personal Monogram",
+      discipline: "IDENTITY · MONOGRAM",
+      client: "Personal Mark",
+      year: "PORTFOLIO",
+      image: "https://live.staticflickr.com/65535/51918362214_9bef163dd1_c.jpg",
+      url: "https://www.flickr.com/photos/gfurry/51918362214/",
+      description:
+        "Geometric personal initials mark distilling G and F into a compact, stamp-ready emblem."
+    },
+    {
+      index: "08",
+      title: "eXcelisys Logo Study",
+      discipline: "BRAND IDENTITY · LOGOMARK",
+      client: "eXcelisys",
+      year: "BRANDING",
+      image: "https://live.staticflickr.com/1216/855711134_7392d89f91_c.jpg",
+      url: "https://www.flickr.com/photos/gfurry/855711134/",
+      description:
+        "Corporate identity exploration from the 14-iteration eX Logo series built around dynamic intersecting geometry."
     }
   ],
 
   designArchiveList: [
     {
-      index: "04",
-      title: "Excelisys Logo Explorations",
+      index: "09",
+      title: "Love Creek & Biketober Fest Graphics",
+      meta: "EVENT IDENTITY · TRAILS",
+      note: "Club badges, Love Creek 2019 lockups, Scratchmade emblems, and LOVE Biketober Fest posters for local riders.",
+      url: "https://www.flickr.com/photos/gfurry/albums/72177720297120640"
+    },
+    {
+      index: "10",
+      title: "Excelisys Logo Archive (X1–X15)",
       meta: "IDENTITY · 14 ITERATIONS",
-      note: "Corporate mark and wordmark studies (eX Logo, X1–X15) exploring geometric X constructions.",
-      url: "https://www.flickr.com/photos/gfurry/albums"
+      note: "Complete corporate mark and wordmark progression exploring geometric X constructions.",
+      url: "https://www.flickr.com/photos/gfurry/albums/72157600910447250"
     },
     {
-      index: "05",
-      title: "Melting Mann Trail Maps & Club Posters",
-      meta: "CARTOGRAPHY · EVENT GRAPHICS",
-      note: "Course maps, Spin Zone jersey concepts, LOVE Biketober Fest, and Split the Mitten race graphics.",
-      url: "https://www.flickr.com/photos/gfurry/albums"
-    },
-    {
-      index: "06",
-      title: "Apple Watch Photo Faces & GF Monograms",
-      meta: "MICRO-LAYOUT · PERSONAL",
-      note: "136 custom-framed watch face compositions designed around crisp time-readability and bold negative space.",
+      index: "11",
+      title: "Apple Watch Photo Faces & Billboards",
+      meta: "MICRO & MACRO LAYOUT · 147 PIECES",
+      note: "136 custom-framed Apple Watch faces alongside large-format outdoor billboard layouts.",
       url: "https://www.flickr.com/photos/gfurry/albums"
     }
   ],

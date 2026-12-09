@@ -95,11 +95,12 @@
             </div>
           </div>
 
-          <div class="hero-stage">
+          <div class="hero-stage" id="hero-stage">
             <div class="hero-frame" id="hero-frame" role="button" tabindex="0" aria-label="Inspect featured image in lightbox">
-              <img id="hero-image" src="" alt="" />
+              <img id="hero-img-a" class="hero-img-layer is-visible" src="" alt="" />
+              <img id="hero-img-b" class="hero-img-layer" src="" alt="" />
               <div class="hero-frame-badge">
-                <span id="hero-slide-index">01 / 04</span>
+                <span id="hero-slide-index">01 / 08</span>
                 <span>INSPECT ↗</span>
               </div>
             </div>
@@ -111,6 +112,7 @@
                 <p class="hero-slide-desc" id="hero-slide-desc"></p>
               </div>
               <div class="hero-controls">
+                <button type="button" class="icon-btn" id="hero-play-toggle" aria-label="Pause hero slideshow" title="Pause / Play slideshow">❚❚</button>
                 <button type="button" class="icon-btn" id="hero-prev" aria-label="Previous featured work">←</button>
                 <button type="button" class="icon-btn" id="hero-next" aria-label="Next featured work">→</button>
               </div>
@@ -218,15 +220,22 @@
             </div>
           </div>
 
-          <div class="view-switcher" role="group" aria-label="Gallery layout mode">
-            <button type="button" class="view-btn is-active" data-view="grid" id="view-grid-btn">GRID</button>
-            <button type="button" class="view-btn" data-view="index" id="view-index-btn">INDEX</button>
+          <div class="section-toolbar">
+            <button type="button" class="btn btn-primary btn-compact" id="photo-play-show-btn">
+              <span>▶ PLAY SLIDESHOW</span>
+            </button>
+            <div class="view-switcher" role="group" aria-label="Gallery layout mode">
+              <button type="button" class="view-btn is-active" data-view="grid" id="view-grid-btn">GRID</button>
+              <button type="button" class="view-btn" data-view="index" id="view-index-btn">INDEX</button>
+              <button type="button" class="view-btn" data-view="slideshow" id="view-slideshow-btn">SLIDESHOW</button>
+            </div>
           </div>
         </div>
 
         <div class="filter-bar" id="photo-filters" role="tablist" aria-label="Filter photographs by theme"></div>
 
         <div class="photo-gallery" id="photo-gallery" data-view="grid"></div>
+        <div class="inline-slideshow" id="photo-slideshow" hidden></div>
 
         <!-- Album Index Shelf -->
         <div class="albums-block">
@@ -253,10 +262,18 @@
             </div>
           </div>
 
-          <a href="https://www.flickr.com/photos/gfurry/albums" target="_blank" rel="noopener noreferrer" class="btn btn-dark-outline">
-            <span>FULL PORTFOLIO ALBUM</span>
-            <span aria-hidden="true">↗</span>
-          </a>
+          <div class="section-toolbar">
+            <button type="button" class="btn btn-primary btn-compact" id="design-play-show-btn">
+              <span>▶ PLAY SLIDESHOW</span>
+            </button>
+            <div class="view-switcher view-switcher-dark" role="group" aria-label="Design layout mode">
+              <button type="button" class="view-btn is-active" data-view="grid" id="design-grid-btn">GRID</button>
+              <button type="button" class="view-btn" data-view="slideshow" id="design-slideshow-btn">SLIDESHOW</button>
+            </div>
+            <a href="https://www.flickr.com/photos/gfurry/albums/72177720297120640" target="_blank" rel="noopener noreferrer" class="btn btn-dark-outline btn-compact">
+              <span>ALL 204 ON FLICKR ↗</span>
+            </a>
+          </div>
         </div>
 
         <div class="design-statement">
@@ -265,6 +282,7 @@
         </div>
 
         <div class="design-grid" id="design-grid"></div>
+        <div class="inline-slideshow inline-slideshow-dark" id="design-slideshow" hidden></div>
 
         <div class="design-archive">
           <div class="sub-rule sub-rule-dark">
@@ -359,12 +377,20 @@
     </div>
   </footer>
 
-  <!-- ==================== FULL-SCREEN SWISS LIGHTBOX ==================== -->
+  <!-- ==================== FULL-SCREEN CINEMA SWISS LIGHTBOX ==================== -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
     <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
     <div class="lightbox-shell">
+      <div class="lightbox-progress-track" aria-hidden="true">
+        <div class="lightbox-progress-bar" id="lightbox-progress-bar"></div>
+      </div>
+
       <div class="lightbox-topbar">
-        <span class="mono-tag" id="lightbox-counter">01 / 15</span>
+        <div class="lightbox-top-left">
+          <span class="mono-tag" id="lightbox-counter">01 / 40</span>
+          <button type="button" class="lightbox-ctrl-btn" id="lightbox-play-btn" aria-label="Play or pause slideshow">▶ PLAY</button>
+          <button type="button" class="lightbox-ctrl-btn" id="lightbox-speed-btn" aria-label="Change slideshow speed">5S</button>
+        </div>
         <div class="lightbox-top-actions">
           <a href="#" target="_blank" rel="noopener noreferrer" class="lightbox-source-link" id="lightbox-source-link">
             OPEN ORIGINAL ↗
@@ -373,10 +399,11 @@
         </div>
       </div>
 
-      <div class="lightbox-stage">
+      <div class="lightbox-stage" id="lightbox-stage">
         <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous image">←</button>
         <figure class="lightbox-figure">
-          <img id="lightbox-img" src="" alt="" />
+          <img id="lightbox-img-a" class="lightbox-img-layer is-visible" src="" alt="" />
+          <img id="lightbox-img-b" class="lightbox-img-layer" src="" alt="" />
         </figure>
         <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next image">→</button>
       </div>
@@ -388,6 +415,8 @@
         </div>
         <p class="lightbox-desc" id="lightbox-desc"></p>
       </div>
+
+      <div class="lightbox-strip" id="lightbox-strip" aria-label="Slideshow filmstrip"></div>
     </div>
   </div>
 
