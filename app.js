@@ -173,7 +173,7 @@
           <span class="mono-tag" data-role="counter">01 / ${String(items.length).padStart(2, "0")}</span>
           <button type="button" class="show-ctrl-btn is-active" data-role="play">❚❚ PAUSE</button>
           <button type="button" class="show-ctrl-btn" data-role="speed">5.5S</button>
-          <button type="button" class="show-ctrl-btn" data-role="expand">EXPAND ⤢</button>
+          <button type="button" class="show-ctrl-btn" data-role="expand">⛶ FULLSCREEN</button>
           <a href="#" target="_blank" rel="noopener noreferrer" class="show-ctrl-btn" data-role="source">FLICKR ↗</a>
         </div>
       </div>
@@ -294,7 +294,7 @@
 
     const openFullscreen = () => {
       setPlaying(false);
-      openLightbox(items, idx, true);
+      openLightbox(items, idx, true, true);
     };
     expandBtn.addEventListener("click", openFullscreen);
     stageEl.addEventListener("click", openFullscreen);
@@ -671,7 +671,7 @@
 
     $("#photo-play-show-btn").addEventListener("click", () => {
       const payload = toPhotoLightboxPayload(getFilteredPhotos());
-      if (payload.length) openLightbox(payload, 0, true);
+      if (payload.length) openLightbox(payload, 0, true, false);
     });
   }
 
@@ -788,7 +788,7 @@
 
     $("#design-play-show-btn").addEventListener("click", () => {
       const payload = toDesignLightboxPayload();
-      if (payload.length) openLightbox(payload, 0, true);
+      if (payload.length) openLightbox(payload, 0, true, false);
     });
   }
 
@@ -946,7 +946,6 @@
       strip.innerHTML = "";
       return;
     }
-    strip.hidden = false;
     strip.innerHTML = state.lbItems
       .map(
         (it, i) => `
@@ -964,7 +963,24 @@
     });
   }
 
-  function openLightbox(items, startIndex = 0, autoPlay = false) {
+  function toggleNativeFullscreen() {
+    const lb = $("#lightbox");
+    if (!document.fullscreenElement) {
+      lb.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.().catch(() => {});
+    }
+  }
+
+  function syncFullscreenButton() {
+    const btn = $("#lightbox-fullscreen-btn");
+    if (!btn) return;
+    const isFs = Boolean(document.fullscreenElement);
+    btn.textContent = isFs ? "✕ EXIT FULL" : "⛶ FULLSCREEN";
+    btn.classList.toggle("is-active", isFs);
+  }
+
+  function openLightbox(items, startIndex = 0, autoPlay = false, enterNativeFs = false) {
     state.lbItems = items;
     state.lbIndex = startIndex;
 
@@ -983,9 +999,21 @@
     const multi = items.length > 1;
     $("#lightbox-play-btn").hidden = !multi;
     $("#lightbox-speed-btn").hidden = !multi;
+    const stripToggle = $("#lightbox-strip-toggle");
+    stripToggle.hidden = !multi;
+    // Start with filmstrip collapsed so the photograph takes maximum screen space
+    $("#lightbox-strip").hidden = true;
+    stripToggle.classList.remove("is-active");
+
     $("#lightbox-speed-btn").textContent = `${(SPEEDS[state.lbSpeedIdx] / 1000).toFixed(SPEEDS[state.lbSpeedIdx] % 1000 ? 1 : 0)}S`;
 
     setLightboxPlaying(Boolean(autoPlay && multi));
+    syncFullscreenButton();
+
+    if (enterNativeFs && !document.fullscreenElement) {
+      lb.requestFullscreen?.().catch(() => {});
+    }
+
     $("#lightbox-close").focus();
   }
 
@@ -994,6 +1022,9 @@
   function closeLightbox() {
     stopLightboxTimer();
     state.lbPlaying = false;
+    if (document.fullscreenElement) {
+      document.exitFullscreen?.().catch(() => {});
+    }
     $("#lightbox").hidden = true;
     document.body.style.overflow = "";
     scheduleHeroNext();
@@ -1082,6 +1113,16 @@
       if (state.lbPlaying) scheduleLightboxNext();
     });
 
+    $("#lightbox-strip-toggle").addEventListener("click", () => {
+      const strip = $("#lightbox-strip");
+      const show = strip.hidden;
+      strip.hidden = !show;
+      $("#lightbox-strip-toggle").classList.toggle("is-active", show);
+    });
+
+    $("#lightbox-fullscreen-btn").addEventListener("click", toggleNativeFullscreen);
+    document.addEventListener("fullscreenchange", syncFullscreenButton);
+
     attachSwipe(
       $("#lightbox-stage"),
       () => stepLightbox(1),
@@ -1093,6 +1134,7 @@
       if (e.key === "Escape") closeLightbox();
       if (e.key === "ArrowLeft") stepLightbox(-1);
       if (e.key === "ArrowRight") stepLightbox(1);
+      if (e.key === "f" || e.key === "F") toggleNativeFullscreen();
       if (e.key === " ") {
         e.preventDefault();
         setLightboxPlaying(!state.lbPlaying);

@@ -60,6 +60,7 @@ html {
 
 body {
   margin: 0;
+  overflow-x: clip;
   background-color: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
@@ -2647,26 +2648,28 @@ button {
   color: var(--accent-ink);
 }
 
-/* Inline Swiss Exhibition Slideshow Stage (Photography & Graphic Design) */
+/* Inline Swiss Exhibition Slideshow Stage — Full-Bleed Theater */
 .inline-slideshow {
-  border: 2px solid var(--border);
-  background: var(--surface-elevated);
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  border-top: 2px solid var(--border);
+  border-bottom: 2px solid var(--border);
+  border-left: 0;
+  border-right: 0;
+  background: #080808;
+  color: #f4f3ee;
 }
 
 .inline-slideshow-dark {
   border-color: var(--dark-border);
-  background: var(--dark-surface);
+  background: #060606;
   color: var(--dark-ink);
 }
 
 .show-progress-track {
   height: 3px;
-  background: var(--border-soft);
-  overflow: hidden;
-}
-
-.inline-slideshow-dark .show-progress-track {
   background: rgba(244, 243, 238, 0.14);
+  overflow: hidden;
 }
 
 .show-progress-bar {
@@ -2683,16 +2686,12 @@ button {
 
 .show-stage {
   position: relative;
-  aspect-ratio: 16 / 9.2;
-  max-height: 68vh;
-  background: #0b0b0b;
+  width: 100%;
+  height: clamp(500px, 82vh, 920px);
+  background: #060606;
   overflow: hidden;
-  border-bottom: 1.5px solid var(--border);
+  border-bottom: 1px solid rgba(244, 243, 238, 0.16);
   cursor: pointer;
-}
-
-.inline-slideshow-dark .show-stage {
-  border-bottom-color: var(--dark-border);
 }
 
 .show-img-layer {
@@ -2700,7 +2699,7 @@ button {
   inset: 0;
   width: 100%;
   height: 100%;
-  padding: clamp(0.6rem, 1.8vw, 1.5rem);
+  padding: clamp(0.4rem, 1.2vw, 1.1rem);
   object-fit: contain;
   opacity: 0;
   transition: opacity 0.55s var(--ease);
@@ -2716,15 +2715,15 @@ button {
   top: 50%;
   transform: translateY(-50%);
   z-index: 3;
-  width: 46px;
-  height: 46px;
+  width: 52px;
+  height: 52px;
   display: grid;
   place-items: center;
-  background: rgba(14, 14, 14, 0.78);
+  background: rgba(10, 10, 10, 0.72);
   border: 1px solid rgba(244, 243, 238, 0.28);
   color: #f4f3ee;
   font-family: var(--font-mono);
-  font-size: 1.15rem;
+  font-size: 1.25rem;
   transition: background-color 0.18s ease, border-color 0.18s ease;
 }
 
@@ -2734,21 +2733,19 @@ button {
   color: #ffffff;
 }
 
-.show-arrow-prev { left: 0.9rem; }
-.show-arrow-next { right: 0.9rem; }
+.show-arrow-prev { left: clamp(0.75rem, 2vw, 1.75rem); }
+.show-arrow-next { right: clamp(0.75rem, 2vw, 1.75rem); }
 
 .show-deck {
+  max-width: var(--max-width);
+  margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 1rem 1.5rem;
-  padding: 1.1rem 1.25rem;
-  border-bottom: 1px solid var(--border-soft);
-}
-
-.inline-slideshow-dark .show-deck {
-  border-bottom-color: var(--dark-border);
+  gap: 0.85rem 1.5rem;
+  padding: 1rem var(--gutter);
+  border-bottom: 1px solid rgba(244, 243, 238, 0.14);
 }
 
 .show-deck-info {
@@ -2757,21 +2754,18 @@ button {
 }
 
 .show-title {
-  margin: 0.25rem 0 0.2rem;
-  font-size: 1.3rem;
+  margin: 0.2rem 0 0.15rem;
+  font-size: 1.25rem;
   font-weight: 800;
   letter-spacing: -0.025em;
+  color: #f4f3ee;
 }
 
 .show-desc {
   margin: 0;
-  font-size: 0.9rem;
-  color: var(--ink-muted);
-  max-width: 68ch;
-}
-
-.inline-slideshow-dark .show-desc {
-  color: var(--dark-muted);
+  font-size: 0.88rem;
+  color: #a8a69e;
+  max-width: 70ch;
 }
 
 .show-controls {
@@ -2783,8 +2777,9 @@ button {
 
 .show-ctrl-btn {
   padding: 0.48rem 0.78rem;
-  border: 1.5px solid var(--border);
+  border: 1px solid rgba(244, 243, 238, 0.3);
   background: transparent;
+  color: #f4f3ee;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 600;
@@ -2799,16 +2794,13 @@ button {
   color: var(--accent-ink);
 }
 
-.inline-slideshow-dark .show-ctrl-btn {
-  border-color: var(--dark-border);
-  color: var(--dark-ink);
-}
-
 /* Scrollable Swiss Filmstrip */
 .show-filmstrip {
+  max-width: var(--max-width);
+  margin: 0 auto;
   display: flex;
   gap: 0.5rem;
-  padding: 0.85rem 1.1rem;
+  padding: 0.8rem var(--gutter);
   overflow-x: auto;
   scroll-behavior: smooth;
   scrollbar-width: thin;
@@ -2842,10 +2834,24 @@ button {
   object-fit: cover;
 }
 
-/* Cinema Lightbox Upgrades */
+/* Cinema Lightbox — Full-Viewport 100vw × 100dvh Darkroom Theater */
+.lightbox-backdrop {
+  background: #060606;
+  backdrop-filter: none;
+}
+
+.lightbox-shell {
+  width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  gap: 0;
+  background: #060606;
+}
+
 .lightbox-progress-track {
   height: 3px;
-  background: rgba(244, 243, 238, 0.14);
+  flex-shrink: 0;
+  background: rgba(244, 243, 238, 0.12);
   overflow: hidden;
 }
 
@@ -2861,19 +2867,33 @@ button {
   animation: swiss-progress var(--lb-duration, 5000ms) linear forwards;
 }
 
+.lightbox-topbar {
+  flex-shrink: 0;
+  padding: 0.6rem clamp(0.85rem, 2vw, 1.5rem);
+  border-bottom: 1px solid rgba(244, 243, 238, 0.14);
+}
+
 .lightbox-top-left {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.5rem;
+}
+
+.lightbox-top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .lightbox-ctrl-btn {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.71rem;
   font-weight: 600;
   letter-spacing: 0.08em;
-  padding: 0.4rem 0.7rem;
-  border: 1px solid rgba(244, 243, 238, 0.3);
+  padding: 0.38rem 0.68rem;
+  border: 1px solid rgba(244, 243, 238, 0.28);
   background: transparent;
   color: #f4f3ee;
 }
@@ -2885,14 +2905,24 @@ button {
   color: #ffffff;
 }
 
+.lightbox-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: block;
+  width: 100%;
+  background: #060606;
+  overflow: hidden;
+}
+
 .lightbox-figure {
   position: relative;
   width: 100%;
-  height: min(56vh, 560px);
-  display: grid;
-  place-items: center;
-  background: #080808;
-  border: 1px solid rgba(244, 243, 238, 0.16);
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  background: #060606;
   overflow: hidden;
 }
 
@@ -2901,7 +2931,7 @@ button {
   inset: 0;
   width: 100%;
   height: 100%;
-  padding: 0.5rem;
+  padding: clamp(0.4rem, 1vw, 0.9rem);
   object-fit: contain;
   opacity: 0;
   transition: opacity 0.45s var(--ease);
@@ -2915,18 +2945,65 @@ button {
   opacity: 1;
 }
 
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 52px;
+  height: 52px;
+  background: rgba(10, 10, 10, 0.68);
+  border: 1px solid rgba(244, 243, 238, 0.28);
+  color: #f4f3ee;
+  font-size: 1.25rem;
+}
+
+.lightbox-prev { left: clamp(0.6rem, 1.8vw, 1.5rem); }
+.lightbox-next { right: clamp(0.6rem, 1.8vw, 1.5rem); }
+
+.lightbox-bottom {
+  flex-shrink: 0;
+  border-top: 1px solid rgba(244, 243, 238, 0.14);
+  padding: 0.65rem clamp(0.85rem, 2vw, 1.5rem) 0.75rem;
+  background: #090909;
+}
+
+.lightbox-meta {
+  border-top: 0;
+  padding-top: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.4rem 1.75rem;
+  align-items: baseline;
+}
+
+.lightbox-title {
+  margin: 0.12rem 0 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.lightbox-desc {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: #b7b5ad;
+}
+
 .lightbox-strip {
   display: flex;
-  gap: 0.45rem;
-  padding-top: 0.5rem;
+  gap: 0.4rem;
+  padding-top: 0.6rem;
+  margin-top: 0.55rem;
+  border-top: 1px solid rgba(244, 243, 238, 0.1);
   overflow-x: auto;
   scroll-behavior: smooth;
   scrollbar-width: thin;
 }
 
 .lightbox-strip .filmstrip-thumb {
-  flex: 0 0 72px;
-  height: 48px;
+  flex: 0 0 70px;
+  height: 46px;
 }
 
 @media (max-width: 1080px) {
@@ -2941,15 +3018,18 @@ button {
   }
 
   .show-stage {
-    aspect-ratio: 4 / 3;
+    height: clamp(360px, 68vh, 620px);
   }
 
-  .show-arrow {
-    width: 38px;
-    height: 38px;
+  .show-arrow,
+  .lightbox-nav {
+    width: 40px;
+    height: 40px;
+    display: grid;
   }
 
-  .lightbox-figure {
-    height: min(46vh, 380px);
+  .lightbox-meta {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
   }
 }

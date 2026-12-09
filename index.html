@@ -389,11 +389,13 @@
         <div class="lightbox-top-left">
           <span class="mono-tag" id="lightbox-counter">01 / 40</span>
           <button type="button" class="lightbox-ctrl-btn" id="lightbox-play-btn" aria-label="Play or pause slideshow">▶ PLAY</button>
-          <button type="button" class="lightbox-ctrl-btn" id="lightbox-speed-btn" aria-label="Change slideshow speed">5S</button>
+          <button type="button" class="lightbox-ctrl-btn" id="lightbox-speed-btn" aria-label="Change slideshow speed">5.5S</button>
+          <button type="button" class="lightbox-ctrl-btn" id="lightbox-strip-toggle" aria-label="Toggle thumbnail filmstrip">FILMSTRIP</button>
         </div>
         <div class="lightbox-top-actions">
+          <button type="button" class="lightbox-ctrl-btn" id="lightbox-fullscreen-btn" aria-label="Toggle true fullscreen">⛶ FULLSCREEN</button>
           <a href="#" target="_blank" rel="noopener noreferrer" class="lightbox-source-link" id="lightbox-source-link">
-            OPEN ORIGINAL ↗
+            FLICKR ↗
           </a>
           <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close lightbox">ESC ✕</button>
         </div>
@@ -408,15 +410,17 @@
         <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next image">→</button>
       </div>
 
-      <div class="lightbox-meta">
-        <div>
-          <p class="mono-eyebrow accent-text" id="lightbox-eyebrow"></p>
-          <h3 class="lightbox-title" id="lightbox-title"></h3>
+      <div class="lightbox-bottom">
+        <div class="lightbox-meta">
+          <div class="lightbox-meta-title-wrap">
+            <p class="mono-eyebrow accent-text" id="lightbox-eyebrow"></p>
+            <h3 class="lightbox-title" id="lightbox-title"></h3>
+          </div>
+          <p class="lightbox-desc" id="lightbox-desc"></p>
         </div>
-        <p class="lightbox-desc" id="lightbox-desc"></p>
-      </div>
 
-      <div class="lightbox-strip" id="lightbox-strip" aria-label="Slideshow filmstrip"></div>
+        <div class="lightbox-strip" id="lightbox-strip" aria-label="Slideshow filmstrip" hidden></div>
+      </div>
     </div>
   </div>
 

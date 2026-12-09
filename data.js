@@ -16,10 +16,32 @@
  */
 
 window.SITE_DATA = {
-  siteVersion: "v1.4.0",
+  siteVersion: "v1.4.1",
 
   /* Complete revision ledger displayed on versions.html */
   changelog: [
+    {
+      version: "v1.4.1",
+      date: "DEC 09, 2026",
+      title: "Full-Screen Darkroom Theater & Full-Bleed Slideshow Mode",
+      summary:
+        "Expanded both inline slideshow mode and the cinema lightbox into true large-format viewing — full-bleed 100vw × 82vh inline stages and edge-to-edge 100vw × 100dvh darkroom lightbox with native browser Fullscreen API support.",
+      tags: ["FULLSCREEN", "SLIDESHOW", "THEATER MODE"],
+      changes: [
+        {
+          type: "DESIGN",
+          text: "Expanded the Cinema Lightbox to full edge-to-edge 100vw × 100dvh with floating prev/next arrows, slim single-row header/caption bars, and a collapsible FILMSTRIP toggle so photographs fill ~85% of the viewport."
+        },
+        {
+          type: "FEATURE",
+          text: "Added native browser Fullscreen support (⛶ FULLSCREEN button and F keyboard shortcut) in Cinema Lightbox and inline slideshow stages to hide browser chrome for true monitor-filling exhibitions."
+        },
+        {
+          type: "DESIGN",
+          text: "Made inline SLIDESHOW mode in Photography and Graphic Design break full-bleed across 100vw at 82vh tall on a deep darkroom matte."
+        }
+      ]
+    },
     {
       version: "v1.4.0",
       date: "DEC 09, 2026",
