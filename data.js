@@ -16,10 +16,32 @@
  */
 
 window.SITE_DATA = {
-  siteVersion: "v1.2.1",
+  siteVersion: "v1.3.0",
 
   /* Complete revision ledger displayed on versions.html */
   changelog: [
+    {
+      version: "v1.3.0",
+      date: "DEC 09, 2026",
+      title: "Updated Career Bio, Community Leadership & LinkedIn Profile",
+      summary:
+        "Refreshed personal profile details from LinkedIn — updating career info to Director of Global Sourcing at LionsHead Specialty Tire & Wheel and highlighting cycling, sailing, and backcountry leadership.",
+      tags: ["PROFILE UPDATE", "COMMUNITY", "LINKEDIN"],
+      changes: [
+        {
+          type: "FEATURE",
+          text: "Updated hero intro and About bio to reflect current role as Director of Global Sourcing at LionsHead Specialty Tire & Wheel (following IT, Project Management at eXcelisys, and National Operations)."
+        },
+        {
+          type: "FEATURE",
+          text: "Added community & volunteer leadership across Bike Michiana Coalition (Board Member), Bike South Bend Committee, NIMBA (former VP, 2013–2021), and Maxinkuckee Yacht Club (Past Commodore)."
+        },
+        {
+          type: "FEATURE",
+          text: "Added LinkedIn profile link to the About social tiles and footer, plus NOLS Semester in the Rockies and Scow/Sunfish sailing highlights in Interests & Hobbies."
+        }
+      ]
+    },
     {
       version: "v1.2.1",
       date: "DEC 08, 2026",
@@ -135,11 +157,11 @@ window.SITE_DATA = {
     coordinates: "41.7534° N, 86.1108° W",
     tagline: "PHOTOGRAPHY · GRAPHIC DESIGN · CYCLING · CURIOSITIES",
     headlineSub:
-      "Project manager by day, visual obsessive by habit — chasing light with Nikon glass, designing kits and posters for local riders, racing bikes in the mud, and collecting sharp corners of the internet.",
+      "Director of Global Sourcing by day, visual obsessive by habit — chasing light with Nikon glass, advocating for trails and bike lanes, designing kits and posters for local riders, and collecting sharp corners of the internet.",
     bioParagraphs: [
       "I’ve been documenting the world through a viewfinder since joining Flickr in February 2005 — more than 31,000 frames across Midwest thunderstorms, cyclocross finish lines in falling snow, Lake Maxinkuckee regattas, alpine passes, and quiet afternoon sunbeams on the living room rug.",
-      "By day I manage software projects at Excelisys. After hours, I split time between photography, vector graphic design, and getting outdoors on two wheels or two feet. Most of my graphic design work — cycling jerseys, race posters, trail maps, and club logos — started on short timelines just to help local clubs like Michiana Velo and NIMBA look great.",
-      "This site is my home base: a curated shelf for favorite frames, graphic design experiments, hobbies that keep me moving, and interesting things I’ve bookmarked around the internet."
+      "Today I serve as Director of Global Sourcing at LionsHead Specialty Tire & Wheel in Goshen, Indiana — the latest chapter in a career that moved from nearly three decades in technology and project management (PixelCreek Technologies and eXcelisys) into national operations and global supply chain.",
+      "Outside of work, I stay busy on bikes, trails, water, and in Illustrator. I serve on the board of the Bike Michiana Coalition and the Bike South Bend Committee, spent nine years as Vice President of NIMBA helping build Northern Indiana singletrack, and served as Commodore of the Maxinkuckee Yacht Club. Most of my graphic design work — jerseys, race posters, and trail maps — started on short timelines just to help local clubs look great."
     ],
     stats: [
       { value: "31,214+", label: "FLICKR FRAMES" },
@@ -148,10 +170,10 @@ window.SITE_DATA = {
       { value: "2005", label: "SHOOTING SINCE" }
     ],
     socialLinks: [
+      { label: "LinkedIn", url: "https://www.linkedin.com/in/greg-furry-6522b8/", meta: "Global Sourcing" },
       { label: "Flickr Photostream", url: "https://www.flickr.com/photos/gfurry/", meta: "31K+ Photos" },
       { label: "Flickr Albums", url: "https://www.flickr.com/photos/gfurry/albums", meta: "224 Sets" },
-      { label: "Flickr Favorites", url: "https://www.flickr.com/photos/gfurry/favorites", meta: "1.7K Faves" },
-      { label: "Transparent Agenda", url: "http://transparentagenda.com", meta: "Archive" },
+      { label: "Transparent Agenda", url: "http://transparentagenda.com", meta: "Blog Archive" },
       { label: "Google Photos", url: "#google-photos-placeholder", meta: "Add Share Link", placeholder: true }
     ]
   },
@@ -574,30 +596,30 @@ window.SITE_DATA = {
   hobbies: [
     {
       index: "01",
-      title: "Cycling & Racing",
-      subtitle: "CX · MTB · GRAVEL · ROAD · FAT TIRE",
+      title: "Cycling & Advocacy",
+      subtitle: "CX · MTB · GRAVEL · TRAILS · BMC",
       icon: "cycling",
       summary:
-        "If it has two wheels and dirt, gravel, snow, or smooth Midwest pavement ahead of it, I’m in. From shooting and racing cyclocross in freezing mud to marathon gravel and fat-tire winter classics.",
-      tags: ["Michiana Velo", "NIMBA Trails", "CX Worlds", "Iceman Cometh", "Barry-Roubaix", "Melting Mann"]
+        "Riding, racing, and building better places to ride. From cyclocross in freezing mud and marathon gravel to serving on the Bike Michiana Coalition board, Bike South Bend Committee, and nine years as VP of NIMBA.",
+      tags: ["Bike Michiana Coalition", "Bike South Bend", "NIMBA Trails", "Michiana Velo", "CX Worlds", "Iceman Cometh"]
     },
     {
       index: "02",
       title: "Trails, Peaks & Travel",
-      subtitle: "HIKING · SKIING · KAYAKING",
+      subtitle: "NOLS ROCKIES · HIKING · SKIING",
       icon: "mountains",
       summary:
-        "Trading flat Indiana horizons for alpine passes, red-rock desert spires, ski slopes, and walkable European streets — always with a wide lens ready for panoramic light.",
-      tags: ["Flat Iron Trail AZ", "Glacier NP", "Zion", "Telluride", "Sun Valley", "Barcelona"]
+        "Rooted in a NOLS Semester in the Rockies — trading flat Indiana horizons for Wyoming peaks, Utah red canyons, Glacier National Park, Arizona desert trails, ski slopes, and walkable European streets.",
+      tags: ["NOLS Rockies", "Flat Iron Trail AZ", "Glacier NP", "Zion", "Telluride", "Barcelona"]
     },
     {
       index: "03",
       title: "Sailing & Lake Life",
-      subtitle: "LAKE MAXINKUCKEE · REGATTAS",
+      subtitle: "MAXINKUCKEE YACHT CLUB · PAST COMMODORE",
       icon: "sailing",
       summary:
-        "Years spent on and around Lake Maxinkuckee — Sunfish races, MYC Fall Regattas, wind shifts, bright Dacron sails, and summer thunderstorms rolling across the water.",
-      tags: ["MYC Fall Regatta", "Sunfish Racing", "Maxinkuckee Sunsets", "Sea Kayaking"]
+        "Decades on Lake Maxinkuckee in Culver, Indiana — past Commodore and long-time regatta committee member at Maxinkuckee Yacht Club (est. 1901), racing C Scows, MC-Scows, and Sunfish under summer skies.",
+      tags: ["MYC Past Commodore", "C Scows & MC-Scows", "Sunfish Racing", "Maxinkuckee Sunsets"]
     },
     {
       index: "04",
@@ -620,11 +642,11 @@ window.SITE_DATA = {
     {
       index: "06",
       title: "Folly & Everyday Light",
-      subtitle: "PORTRAITS · TECH · COMMUNITY",
+      subtitle: "PORTRAITS · SUPPLY CHAIN · COMMUNITY",
       icon: "spark",
       summary:
-        "Noticing the quiet stuff: Folly chasing the last square of afternoon sun, Midwest sky drama, FileMaker craft, and making useful visual things for friends and local communities.",
-      tags: ["Folly", "Midwest Storms", "FileMaker / Excelisys", "Open Web"]
+        "Noticing the quiet stuff: Folly chasing the last square of afternoon sun, Midwest sky drama, solving global supply-chain puzzles at LionsHead, and making useful visual things for local communities.",
+      tags: ["Folly", "Midwest Storms", "Global Sourcing", "Open Web"]
     }
   ],
 
