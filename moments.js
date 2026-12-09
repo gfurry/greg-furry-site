@@ -1,30 +1,32 @@
 /**
  * GREG FURRY — PHOTO OF THE MOMENT + VOICE MEMO (PUBLIC FEED)
- * Loads live dispatches from Cloud Firestore (collection: `moments`) and
- * lazily fetches attached voice memos (`momentAudio/{id}`) when the visitor presses Play.
+ * Progressively enhances #moment-stage from Cloud Firestore (`moments` + `momentAudio`).
+ * Keeps the static Swiss Standby Card intact if no moments exist yet or Firestore is offline.
  */
-import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {
-  getFirestore,
-  collection,
-  query,
-  orderBy,
-  limit,
-  getDocs,
-  doc,
-  getDoc
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+(async function () {
+  "use strict";
 
-const cfg = window.FIREBASE_CONFIG;
-const container = document.getElementById("moment-stage");
+  const cfg = window.FIREBASE_CONFIG;
+  const container = document.getElementById("moment-stage");
+  if (!container || !cfg || !cfg.apiKey) return;
 
-if (container && cfg && cfg.apiKey) {
+  let fbApp, fbFs;
+  try {
+    [fbApp, fbFs] = await Promise.all([
+      import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+      import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+    ]);
+  } catch (err) {
+    // Keep the built-in Swiss Standby Card cleanly rendered
+    return;
+  }
+
   let db;
   try {
-    const app = getApps().length ? getApps()[0] : initializeApp(cfg);
-    db = getFirestore(app);
-  } catch (err) {
-    console.warn("Firebase init skipped:", err);
+    const app = fbApp.getApps().length ? fbApp.getApps()[0] : fbApp.initializeApp(cfg);
+    db = fbFs.getFirestore(app);
+  } catch {
+    return;
   }
 
   const audioCache = new Map();
@@ -73,7 +75,6 @@ if (container && cfg && cfg.apiKey) {
     }
   }
 
-  /* Deterministic Swiss waveform bar heights per moment id */
   function generateBars(seedStr) {
     let seed = 0;
     for (let i = 0; i < seedStr.length; i++) {
@@ -82,50 +83,15 @@ if (container && cfg && cfg.apiKey) {
     const bars = [];
     for (let i = 0; i < 32; i++) {
       seed = (seed * 16807) % 2147483647;
-      const h = 22 + (seed % 74);
-      bars.push(h);
+      bars.push(22 + (seed % 74));
     }
     return bars;
-  }
-
-  function renderEmptyState(setupNotice) {
-    container.innerHTML = `
-      <div class="moment-empty">
-        <div class="moment-empty-visual">
-          <div class="moment-empty-badge">● STANDBY</div>
-          <div class="moment-empty-graphic" aria-hidden="true">
-            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-          </div>
-          <p class="mono-eyebrow">PHOTO + VOICE MEMO READY</p>
-        </div>
-        <div class="moment-empty-copy">
-          <p class="mono-eyebrow accent-text">FIELD DISPATCH · FROM THE PHONE</p>
-          <h3 class="moment-title">First Moment Coming Soon</h3>
-          <p class="moment-caption">
-            This live slot is wired for quick dispatches straight from Greg’s phone — a candid photo of the moment paired with a short voice memo you can play right here.
-          </p>
-          ${setupNotice ? `<p class="moment-setup-note">${esc(setupNotice)}</p>` : ""}
-          <div class="moment-empty-actions">
-            <a href="post.html" class="btn btn-primary">
-              <span>POST FROM PHONE</span>
-              <span aria-hidden="true">→</span>
-            </a>
-            <a href="versions.html" class="btn btn-outline">
-              <span>VIEW VERSIONS</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </div>
-      </div>`;
   }
 
   function renderActiveMoment() {
     stopAudio();
     const m = moments[activeIndex];
-    if (!m) {
-      renderEmptyState();
-      return;
-    }
+    if (!m) return;
 
     const bars = generateBars(m.id || m.title || "moment");
     const dateLabel = formatDate(m.createdAt);
@@ -145,10 +111,7 @@ if (container && cfg && cfg.apiKey) {
             </div>
             <div class="voice-bars" id="voice-bars" role="slider" tabindex="0" aria-label="Voice memo progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
               ${bars
-                .map(
-                  (h, idx) =>
-                    `<span class="voice-bar" data-bar="${idx}" style="height:${h}%"></span>`
-                )
+                .map((h, idx) => `<span class="voice-bar" data-bar="${idx}" style="height:${h}%"></span>`)
                 .join("")}
             </div>
           </div>
@@ -207,7 +170,6 @@ if (container && cfg && cfg.apiKey) {
       ${stripHtml}
     `;
 
-    /* Lightbox inspection via global helper exposed by app.js */
     const openZoom = () => {
       if (typeof window.openSiteLightbox === "function") {
         window.openSiteLightbox(
@@ -233,7 +195,6 @@ if (container && cfg && cfg.apiKey) {
       }
     });
 
-    /* Recent moments switcher */
     container.querySelectorAll(".moment-chip").forEach((chip) => {
       chip.addEventListener("click", () => {
         activeIndex = Number(chip.dataset.momentIdx);
@@ -241,10 +202,7 @@ if (container && cfg && cfg.apiKey) {
       });
     });
 
-    /* Wire voice memo player */
-    if (m.hasAudio) {
-      wireVoicePlayer(m);
-    }
+    if (m.hasAudio) wireVoicePlayer(m);
   }
 
   function wireVoicePlayer(m) {
@@ -257,9 +215,10 @@ if (container && cfg && cfg.apiKey) {
 
     function paintProgress() {
       if (!currentAudio) return;
-      const dur = Number.isFinite(currentAudio.duration) && currentAudio.duration > 0
-        ? currentAudio.duration
-        : m.audioDuration || 1;
+      const dur =
+        Number.isFinite(currentAudio.duration) && currentAudio.duration > 0
+          ? currentAudio.duration
+          : m.audioDuration || 1;
       const pct = Math.min(1, Math.max(0, currentAudio.currentTime / dur));
       const lit = Math.round(pct * barNodes.length);
       barNodes.forEach((node, i) => node.classList.toggle("is-played", i < lit));
@@ -277,9 +236,9 @@ if (container && cfg && cfg.apiKey) {
 
       let audioDataUrl = audioCache.get(m.id);
       if (!audioDataUrl) {
-        const snap = await getDoc(doc(db, "momentAudio", m.id));
+        const snap = await fbFs.getDoc(fbFs.doc(db, "momentAudio", m.id));
         if (!snap.exists() || !snap.data().audioDataUrl) {
-          throw new Error("Voice memo file unavailable.");
+          throw new Error("Voice memo unavailable.");
         }
         audioDataUrl = snap.data().audioDataUrl;
         audioCache.set(m.id, audioDataUrl);
@@ -312,19 +271,19 @@ if (container && cfg && cfg.apiKey) {
           statusEl.textContent = "PAUSED";
           if (rafId) cancelAnimationFrame(rafId);
         }
-      } catch (err) {
-        console.error(err);
+      } catch {
         statusEl.textContent = "AUDIO UNAVAILABLE";
       }
     });
 
-    barsEl.addEventListener("click", async (e) => {
+    barsEl.addEventListener("click", (e) => {
       if (!currentAudio) return;
       const rect = barsEl.getBoundingClientRect();
       const pct = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
-      const dur = Number.isFinite(currentAudio.duration) && currentAudio.duration > 0
-        ? currentAudio.duration
-        : m.audioDuration || 0;
+      const dur =
+        Number.isFinite(currentAudio.duration) && currentAudio.duration > 0
+          ? currentAudio.duration
+          : m.audioDuration || 0;
       if (dur > 0) {
         currentAudio.currentTime = pct * dur;
         paintProgress();
@@ -332,26 +291,22 @@ if (container && cfg && cfg.apiKey) {
     });
   }
 
-  async function loadMoments() {
-    if (!db) {
-      renderEmptyState();
-      return;
+  try {
+    const q = fbFs.query(
+      fbFs.collection(db, "moments"),
+      fbFs.orderBy("createdAt", "desc"),
+      fbFs.limit(8)
+    );
+    const snapshot = await Promise.race([
+      fbFs.getDocs(q),
+      new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), 5000))
+    ]);
+    moments = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+    if (moments.length) {
+      activeIndex = 0;
+      renderActiveMoment();
     }
-    try {
-      const q = query(collection(db, "moments"), orderBy("createdAt", "desc"), limit(8));
-      const snapshot = await getDocs(q);
-      moments = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
-      if (!moments.length) {
-        renderEmptyState();
-      } else {
-        activeIndex = 0;
-        renderActiveMoment();
-      }
-    } catch (err) {
-      console.warn("Moments feed not ready yet:", err?.code || err?.message);
-      renderEmptyState();
-    }
+  } catch {
+    // Keep the built-in Swiss Standby Card cleanly rendered
   }
-
-  loadMoments();
-}
+})();

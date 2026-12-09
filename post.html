@@ -178,6 +178,21 @@
   </main>
 
   <script src="firebase-config.js"></script>
+  <script>
+    (function () {
+      const apply = (t) => {
+        document.documentElement.setAttribute("data-theme", t);
+        const lbl = document.getElementById("theme-label");
+        if (lbl) lbl.textContent = t === "darkroom" ? "PAPER" : "DARKROOM";
+      };
+      apply(localStorage.getItem("gf-theme") === "darkroom" ? "darkroom" : "paper");
+      document.getElementById("theme-toggle")?.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "darkroom" ? "paper" : "darkroom";
+        apply(next);
+        localStorage.setItem("gf-theme", next);
+      });
+    })();
+  </script>
   <script type="module" src="post.js"></script>
 </body>
 </html>

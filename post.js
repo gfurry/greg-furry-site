@@ -32,19 +32,7 @@ const OWNER_EMAIL = (window.OWNER_EMAIL || "gfurry@gmail.com").toLowerCase();
 const MAX_RECORD_SECONDS = 60;
 const MAX_AUDIO_BYTES = 700 * 1024; // ~700 KB raw -> fits safely under 1 MiB Firestore doc
 
-/* ==================== THEME SYNC ==================== */
-(function initTheme() {
-  const apply = (theme) => {
-    document.documentElement.setAttribute("data-theme", theme);
-    $("#theme-label").textContent = theme === "darkroom" ? "PAPER" : "DARKROOM";
-  };
-  apply(localStorage.getItem("gf-theme") === "darkroom" ? "darkroom" : "paper");
-  $("#theme-toggle").addEventListener("click", () => {
-    const next = document.documentElement.getAttribute("data-theme") === "darkroom" ? "paper" : "darkroom";
-    apply(next);
-    localStorage.setItem("gf-theme", next);
-  });
-})();
+/* Theme toggle is handled inline in post.html so it works even offline */
 
 /* ==================== FIREBASE INIT ==================== */
 const app = getApps().length ? getApps()[0] : initializeApp(window.FIREBASE_CONFIG);
