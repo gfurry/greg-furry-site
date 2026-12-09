@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Versions &amp; Changes — Greg Furry</title>
+  <meta name="description" content="Complete revision ledger and changelog for gregfurry.web.app." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a href="index.html" class="brand" aria-label="Back to Greg Furry home">
+        <span class="brand-mark">GF</span>
+        <span class="brand-meta">
+          <span class="brand-name">GREG FURRY</span>
+          <span class="brand-loc">REVISION LEDGER</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Subpage navigation">
+        <a href="index.html"><span class="nav-num">←</span>Home</a>
+        <a href="index.html#moment"><span class="nav-num">00</span>Moment</a>
+        <a href="post.html"><span class="nav-num">+</span>Post from Phone</a>
+        <a href="versions.html" class="is-current"><span class="nav-num">V</span>Versions</a>
+      </nav>
+
+      <div class="masthead-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle Paper and Darkroom theme">
+          <span class="theme-dot" aria-hidden="true"></span>
+          <span class="theme-label" id="theme-label">DARKROOM</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="subpage-main">
+    <div class="container">
+      <div class="subpage-head subpage-head-split">
+        <div>
+          <p class="mono-eyebrow accent-text">CHANGELOG · GREGFURRY.WEB.APP</p>
+          <h1 class="subpage-title">Versions &amp; Changes<span class="accent-text">.</span></h1>
+          <p class="subpage-lead">
+            A living revision log documenting every feature, design refinement, fix, and infrastructure milestone shipped to this site.
+          </p>
+        </div>
+
+        <div class="version-summary-box">
+          <span class="mono-eyebrow">CURRENT RELEASE</span>
+          <div class="version-summary-num" id="latest-version">v1.2.0</div>
+          <span class="mono-eyebrow" id="total-releases">3 REVISIONS LOGGED</span>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="changelog-filters" role="tablist" aria-label="Filter changes by type"></div>
+
+      <div class="changelog-list" id="changelog-list"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top: 0;">
+        <span>© <span id="current-year"></span> GREG FURRY · REVISION LEDGER</span>
+        <span>
+          <a href="index.html" class="mono-link">← BACK TO SITE</a>
+          &nbsp;·&nbsp;
+          <a href="post.html" class="mono-link">POST MOMENT ↗</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="versions.js"></script>
+</body>
+</html>

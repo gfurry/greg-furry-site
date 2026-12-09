@@ -1,0 +1,747 @@
+/**
+ * ============================================================================
+ * GREG FURRY — PERSONAL WEBSITE DATA FILE
+ * ============================================================================
+ * Edit this single file to update every section of your website.
+ * No build step, compiler, or server required — save this file and refresh
+ * index.html in any browser.
+ *
+ * HOW TO ADD PHOTOS:
+ *   - Flickr: Copy the direct staticflickr.com image URL (ending in _b.jpg
+ *     or _c.jpg) and the Flickr photo page URL, then add an item to `photos`.
+ *   - Google Photos / Local images: Drop images into an `assets/` folder next
+ *     to index.html and set `image: "assets/my-photo.jpg"` (or link directly
+ *     to a shared Google Photos album in `albums`).
+ * ============================================================================
+ */
+
+window.SITE_DATA = {
+  siteVersion: "v1.2.0",
+
+  /* Complete revision ledger displayed on versions.html */
+  changelog: [
+    {
+      version: "v1.2.0",
+      date: "DEC 08, 2026",
+      title: "Photo of the Moment, Voice Memos, Versions Ledger & Cloud Git Sync",
+      summary:
+        "Turned the portfolio into a living dispatch stream you can update straight from your phone with photos and recorded voice memos, plus a public revision ledger and GitHub auto-deploy setup.",
+      tags: ["LIVE MOMENTS", "VOICE MEMO", "CHANGELOG", "GITHUB"],
+      changes: [
+        {
+          type: "FEATURE",
+          text: "Added 00 / Photo of the Moment live dispatch section on the homepage with a custom Swiss waveform voice memo player and recent dispatch switcher."
+        },
+        {
+          type: "FEATURE",
+          text: "Built mobile-first Field Dispatch Studio (post.html) for iPhone and Android Home Screen: Google Sign-In locked to gfurry@gmail.com, automatic 1400px JPEG photo compression, in-browser voice memo recording (Safari AAC + Chrome Opus), optional audio upload, GPS tag helper, and post deletion."
+        },
+        {
+          type: "FEATURE",
+          text: "Created dedicated Versions & Changes page (versions.html) driven by data.js with type filters (Feature, Design, Fix, Infra) and linked from the site footer and navigation."
+        },
+        {
+          type: "INFRA",
+          text: "Registered Firebase Web App (gregfurry), added public SDK config (firebase-config.js), and authored owner-locked Cloud Firestore security rules (firestore.rules) on the free Spark plan."
+        },
+        {
+          type: "INFRA",
+          text: "Initialized local Git repository and added GitHub Actions workflow (.github/workflows/firebase-deploy.yml) so edits pushed from any computer auto-deploy to gregfurry.web.app."
+        }
+      ]
+    },
+    {
+      version: "v1.1.0",
+      date: "DEC 08, 2026",
+      title: "Live Firebase Hosting Launch & Visual QA Refinements",
+      summary:
+        "Published globally on Google Firebase Hosting (gregfurry.web.app) and tightened exhibition framing and grid geometry after a full live browser QA pass.",
+      tags: ["FIREBASE", "QA POLISH", "CDN"],
+      changes: [
+        {
+          type: "INFRA",
+          text: "Created Google Firebase project gregfurry and deployed the zero-build static bundle live over global HTTPS at https://gregfurry.web.app."
+        },
+        {
+          type: "FIX",
+          text: "Fixed portrait poster framing on Tour De NIMBA 100km Poster inside the dark Graphic Design exhibition plates so full artwork fits cleanly with zero cropping."
+        },
+        {
+          type: "DESIGN",
+          text: "Balanced Photography Grid row heights so paired landscape cards fill cleanly down to the caption bar alongside taller portrait and panoramic frames."
+        },
+        {
+          type: "FIX",
+          text: "Elevated Graphic Design corner index badges (z-index: 2), removed literal backticks from archive copy, and configured 60-second Cache-Control revalidation for CSS and JS updates."
+        }
+      ]
+    },
+    {
+      version: "v1.0.0",
+      date: "DEC 08, 2026",
+      title: "Initial Bold Swiss Portfolio & Curated Flickr Archive",
+      summary:
+        "First release of the zero-build personal site modeled on International Typographic Style grids, seeded directly from Greg’s Flickr photostream, albums, and graphic design portfolio.",
+      tags: ["INITIAL LAUNCH", "SWISS GRID", "FLICKR"],
+      changes: [
+        {
+          type: "DESIGN",
+          text: "Established the Bold Swiss visual system: archival Paper (#F4F3EE) and Darkroom (#0F0F0F) themes, Signal Red (#E62B1E) accents, Inter display type, and IBM Plex Mono metadata."
+        },
+        {
+          type: "FEATURE",
+          text: "Built asymmetric Hero plate switcher, About & Uncle Wally’s Nikon S3 lineage showcase, filterable 15-frame Photography Gallery with Grid/Index toggle and keyboard-navigable Lightbox."
+        },
+        {
+          type: "FEATURE",
+          text: "Added dark exhibition Graphic Design showcase (GTI ART, Michiana Velo kit, NIMBA 100 poster), 6-cell Interests & Hobbies matrix with geometric SVG icons, and searchable Around the Internet bookmarks directory."
+        },
+        {
+          type: "INFRA",
+          text: "Structured all site content inside a single zero-build data.js file compatible with direct local browsing and instant static hosting."
+        }
+      ]
+    }
+  ],
+
+  profile: {
+    firstName: "GREG",
+    lastName: "FURRY",
+    monogram: "GF",
+    handle: "gfurry",
+    location: "Granger, Indiana",
+    coordinates: "41.7534° N, 86.1108° W",
+    tagline: "PHOTOGRAPHY · GRAPHIC DESIGN · CYCLING · CURIOSITIES",
+    headlineSub:
+      "Project manager by day, visual obsessive by habit — chasing light with Nikon glass, designing kits and posters for local riders, racing bikes in the mud, and collecting sharp corners of the internet.",
+    bioParagraphs: [
+      "I’ve been documenting the world through a viewfinder since joining Flickr in February 2005 — more than 31,000 frames across Midwest thunderstorms, cyclocross finish lines in falling snow, Lake Maxinkuckee regattas, alpine passes, and quiet afternoon sunbeams on the living room rug.",
+      "By day I manage software projects at Excelisys. After hours, I split time between photography, vector graphic design, and getting outdoors on two wheels or two feet. Most of my graphic design work — cycling jerseys, race posters, trail maps, and club logos — started on short timelines just to help local clubs like Michiana Velo and NIMBA look great.",
+      "This site is my home base: a curated shelf for favorite frames, graphic design experiments, hobbies that keep me moving, and interesting things I’ve bookmarked around the internet."
+    ],
+    stats: [
+      { value: "31,214+", label: "FLICKR FRAMES" },
+      { value: "224", label: "CURATED ALBUMS" },
+      { value: "3.7M+", label: "PHOTO VIEWS" },
+      { value: "2005", label: "SHOOTING SINCE" }
+    ],
+    socialLinks: [
+      { label: "Flickr Photostream", url: "https://www.flickr.com/photos/gfurry/", meta: "31K+ Photos" },
+      { label: "Flickr Albums", url: "https://www.flickr.com/photos/gfurry/albums", meta: "224 Sets" },
+      { label: "Flickr Favorites", url: "https://www.flickr.com/photos/gfurry/favorites", meta: "1.7K Faves" },
+      { label: "Transparent Agenda", url: "http://transparentagenda.com", meta: "Archive" },
+      { label: "Google Photos", url: "#google-photos-placeholder", meta: "Add Share Link", placeholder: true }
+    ]
+  },
+
+  /* Featured hero showcase — cycles through signature photography & graphic design */
+  heroSlides: [
+    {
+      index: "01",
+      title: "The road less traveled",
+      category: "BLACK & WHITE · WINTER LANDSCAPE",
+      year: "2009",
+      image: "https://live.staticflickr.com/3356/3302279258_3819705d3d_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/3302279258/",
+      caption: "High-contrast monochrome study of a lone winter tree and snow-cut country tracks."
+    },
+    {
+      index: "02",
+      title: "GTI ART",
+      category: "GRAPHIC DESIGN · VECTOR POSTER",
+      year: "PORTFOLIO",
+      image: "https://live.staticflickr.com/65535/51918619065_d8101b13cc_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/51918619065/",
+      caption: "Minimalist Swiss-red Volkswagen GTI profile poster built from clean vector geometry."
+    },
+    {
+      index: "03",
+      title: "Glacier 2023 — Siyeh Bend",
+      category: "TRAVEL · ALPINE PANORAMA",
+      year: "2023",
+      image: "https://live.staticflickr.com/65535/53194893786_132f23dbca_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/53194893786/",
+      caption: "Wide sun-drenched panorama sweeping across alpine meadows in Glacier National Park."
+    },
+    {
+      index: "04",
+      title: "South Bend at night",
+      category: "LONG EXPOSURE · BLUE HOUR",
+      year: "MICHIANA",
+      image: "https://live.staticflickr.com/1200/1383317168_586af254e9_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/1383317168/",
+      caption: "Blue-hour light trails and skyline reflections over the St. Joseph River."
+    }
+  ],
+
+  /* Lineage & Camera Bag feature inside About */
+  lineage: {
+    eyebrow: "FAMILY LINEAGE · A THOUSAND STORIES",
+    title: "Uncle Wally’s Nikon S3",
+    photo: "https://live.staticflickr.com/2416/2346233003_dc0927086d_b.jpg",
+    photoUrl: "https://www.flickr.com/photos/gfurry/2346233003/",
+    story:
+      "Photography runs deep in the family. This brassed, well-traveled Nikon S3 rangefinder with its Zeiss Sonnar lens belonged to my Uncle Wally — Walter Bennett, the first staff photographer for Time Magazine. Holding it is a constant reminder that the best camera is the one that has actually lived a life.",
+    kit: [
+      { label: "BODIES", value: "Nikon D700 · Nikon S3 (Heirloom) · Nikon D80 · Lumix LX3 · iPhone" },
+      { label: "TRINITY ZOOMS", value: "Nikkor 14–24mm · 24–70mm · 70–200mm f/2.8" },
+      { label: "FAVORITE PRIMES", value: "85mm f/1.4D · 55mm f/1.2 AI · 60mm f/2.8 Micro · 50mm f/1.8D" },
+      { label: "SIGNATURE OBSESSIONS", value: "Negative space, blue-hour reflections, fast glass bokeh, 365 projects" }
+    ]
+  },
+
+  /* Photography Gallery — add Flickr or Google Photos / local assets here */
+  photoCategories: [
+    { id: "all", label: "ALL FRAMES" },
+    { id: "landscapes", label: "LANDSCAPES & TRAVEL" },
+    { id: "night", label: "NIGHT & WEATHER" },
+    { id: "minimal", label: "MINIMAL & B&W" },
+    { id: "sports", label: "CYCLING & SAILING" },
+    { id: "life", label: "MACHINES & LIFE" }
+  ],
+
+  photos: [
+    {
+      id: "flat-iron-2026",
+      title: "Flat Iron Trail 2026",
+      category: "landscapes",
+      categoryLabel: "DESERT PANORAMA",
+      album: "Flat Iron 2026",
+      year: "2026",
+      location: "Superstition Wilderness, AZ",
+      orientation: "wide",
+      image: "https://live.staticflickr.com/65535/55609285632_fba0dfab83_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/55609285632/",
+      source: "Flickr",
+      description:
+        "Wide-angle desert trail panorama in Arizona's Tonto National Forest — weathered wooden trailhead marker framed against towering red spires."
+    },
+    {
+      id: "red-yellow-green",
+      title: "Red Yellow Green",
+      category: "minimal",
+      categoryLabel: "MINIMALISM",
+      album: "Most interesting",
+      year: "2009",
+      location: "Studio Exercise",
+      orientation: "landscape",
+      image: "https://live.staticflickr.com/3429/3192190771_dcc8b8737d_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/3192190771/",
+      source: "Flickr",
+      description:
+        "Three tiny LEGO bricks floating in generous negative space with crisp reflections — pure primary color geometry from a Minimalism photo challenge."
+    },
+    {
+      id: "barcelona-colonnade",
+      title: "Eixample Colonnade",
+      category: "landscapes",
+      categoryLabel: "ARCHITECTURE · TRAVEL",
+      album: "Europe 2024",
+      year: "2024",
+      location: "Barcelona, Spain",
+      orientation: "portrait",
+      image: "https://live.staticflickr.com/65535/53664386472_c2512dca33_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/53664386472/",
+      source: "Flickr",
+      description:
+        "Symmetrical one-point perspective down an arched stone arcade with a coffered wood ceiling leading into sunlit courtyard depth."
+    },
+    {
+      id: "summer-storm",
+      title: "Summer Storm",
+      category: "night",
+      categoryLabel: "WEATHER · TWILIGHT",
+      album: "Most interesting",
+      year: "2008",
+      location: "Northern Indiana",
+      orientation: "landscape",
+      image: "https://live.staticflickr.com/3166/2730813624_84d61dd892_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/2730813624/",
+      source: "Flickr",
+      description:
+        "Deep cobalt dusk over a quiet Midwest lake lit from within by a towering thunderhead and a golden bolt of lightning mirrored across the water."
+    },
+    {
+      id: "road-less-traveled",
+      title: "The road less traveled",
+      category: "minimal",
+      categoryLabel: "BLACK & WHITE",
+      album: "Most interesting",
+      year: "2009",
+      location: "Indiana Backroads",
+      orientation: "landscape",
+      image: "https://live.staticflickr.com/3356/3302279258_3819705d3d_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/3302279258/",
+      source: "Flickr",
+      description:
+        "High-contrast monochrome winter study: a stark solitary tree anchoring fresh tire tracks cutting through untouched rural snow."
+    },
+    {
+      id: "cx-worlds-2013",
+      title: "2013 Cyclocross World Championships",
+      category: "sports",
+      categoryLabel: "CYCLOCROSS",
+      album: "2013 CX Worlds",
+      year: "2013",
+      location: "Louisville, KY",
+      orientation: "landscape",
+      image: "https://live.staticflickr.com/8515/8445773289_1ccac8272d_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/8445773289/",
+      source: "Flickr",
+      description:
+        "Snow falling at the UCI Cyclocross Worlds finish gantry, framed from the barrier through a raised cowbell."
+    },
+    {
+      id: "chicago-at-night",
+      title: "The city at night",
+      category: "night",
+      categoryLabel: "NIGHT PANORAMA",
+      album: "Pano",
+      year: "2010",
+      location: "Chicago, IL",
+      orientation: "wide",
+      image: "https://live.staticflickr.com/5247/5299329156_e9c8ed4716_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/5299329156/",
+      source: "Flickr",
+      description:
+        "Sweeping elevated night panorama curving along the Chicago River past the Wrigley Building and illuminated downtown towers."
+    },
+    {
+      id: "miata-sunset",
+      title: "1999 Mazda Miata MX-5",
+      category: "life",
+      categoryLabel: "AUTOMOTIVE",
+      album: "1999 Mazda Miata",
+      year: "2017",
+      location: "Indiana Cornfields",
+      orientation: "portrait",
+      image: "https://live.staticflickr.com/4392/37158873852_ee3b58fccb_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/37158873852/",
+      source: "Flickr",
+      description:
+        "Low-angle dusk portrait of the '99 Miata parked on a gravel lane between tall Midwest cornfields under a fiery cloud-streaked sky."
+    },
+    {
+      id: "sunfish-regatta",
+      title: "Sunfish Regatta 09",
+      category: "sports",
+      categoryLabel: "SAILING",
+      album: "Sunfish Regatta 09",
+      year: "2009",
+      location: "Lake Maxinkuckee, IN",
+      orientation: "landscape",
+      image: "https://live.staticflickr.com/3506/3749898403_d1527a7c5b_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/3749898403/",
+      source: "Flickr",
+      description:
+        "Crisp telephoto race frame on Lake Maxinkuckee capturing primary-striped Sunfish sails slicing past shoreline trees."
+    },
+    {
+      id: "folly-sunshine",
+      title: "Catching the last bit of rays",
+      category: "life",
+      categoryLabel: "LIGHT & SHADOW · FOLLY",
+      album: "Folly",
+      year: "2016",
+      location: "Home",
+      orientation: "portrait",
+      image: "https://live.staticflickr.com/5336/31199487022_1af22eb119_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/31199487022/",
+      source: "Flickr",
+      description:
+        "Folly stretched across a geometric rug, chasing the exact diagonal shaft of late-afternoon window light."
+    },
+    {
+      id: "glacier-2023",
+      title: "Glacier 2023 — Siyeh Bend",
+      category: "landscapes",
+      categoryLabel: "ALPINE PANORAMA",
+      album: "Glacier 2023",
+      year: "2023",
+      location: "Glacier National Park, MT",
+      orientation: "wide",
+      image: "https://live.staticflickr.com/65535/53194893786_132f23dbca_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/53194893786/",
+      source: "Flickr",
+      description:
+        "Expansive alpine panorama sweeping from sunlit golden meadows up into the jagged peaks of Glacier National Park."
+    },
+    {
+      id: "south-bend-night",
+      title: "South Bend at night",
+      category: "night",
+      categoryLabel: "LONG EXPOSURE",
+      album: "Most interesting",
+      year: "2007",
+      location: "South Bend, IN",
+      orientation: "landscape",
+      image: "https://live.staticflickr.com/1200/1383317168_586af254e9_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/1383317168/",
+      source: "Flickr",
+      description:
+        "Bridge-level blue-hour long exposure blending crimson taillight streaks with warm downtown reflections on the St. Joseph River."
+    },
+    {
+      id: "barcelona-mural",
+      title: "El Raval Street Mural",
+      category: "landscapes",
+      categoryLabel: "STREET ART · TRAVEL",
+      album: "Europe 2024",
+      year: "2024",
+      location: "Barcelona, Spain",
+      orientation: "portrait",
+      image: "https://live.staticflickr.com/65535/53665254451_5f26e17c5d_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/53665254451/",
+      source: "Flickr",
+      description:
+        "Full-building portrait mural rising up a narrow Barcelona street canyon, anchored by orange-wheeled city bikes below."
+    },
+    {
+      id: "train-cn-6140",
+      title: "Train — CN 6140",
+      category: "life",
+      categoryLabel: "INDUSTRIAL · 22K+ VIEWS",
+      album: "Most interesting",
+      year: "2007",
+      location: "Northern Indiana",
+      orientation: "landscape",
+      image: "https://live.staticflickr.com/252/462433285_789bfd011e_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/462433285/",
+      source: "Flickr",
+      description:
+        "Canadian National diesel locomotive #6140 emerging from wooded tracks in orange, black, and white livery — the most-viewed frame in the archive."
+    },
+    {
+      id: "a-thousand-stories",
+      title: "A thousand stories",
+      category: "minimal",
+      categoryLabel: "MACRO · VINTAGE GEAR",
+      album: "Most interesting",
+      year: "2008",
+      location: "60mm Micro-Nikkor",
+      orientation: "landscape",
+      image: "https://live.staticflickr.com/2416/2346233003_dc0927086d_b.jpg",
+      sourceUrl: "https://www.flickr.com/photos/gfurry/2346233003/",
+      source: "Flickr",
+      description:
+        "Shallow-depth-of-field study of Uncle Wally's vintage Nikon S3 rangefinder and Zeiss Sonnar lens."
+    }
+  ],
+
+  /* Highlighted Flickr + Google Photos Album Shelves */
+  albums: [
+    {
+      title: "Most Interesting",
+      count: "100 Photos",
+      source: "Flickr",
+      url: "https://www.flickr.com/photos/gfurry/albums"
+    },
+    {
+      title: "Flat Iron 2026",
+      count: "58 Photos · 8 Videos",
+      source: "Flickr",
+      url: "https://www.flickr.com/photos/gfurry/albums"
+    },
+    {
+      title: "Europe 2024",
+      count: "496 Photos",
+      source: "Flickr",
+      url: "https://www.flickr.com/photos/gfurry/albums"
+    },
+    {
+      title: "Glacier 2023",
+      count: "272 Photos",
+      source: "Flickr",
+      url: "https://www.flickr.com/photos/gfurry/albums"
+    },
+    {
+      title: "2013 CX Worlds",
+      count: "224 Photos",
+      source: "Flickr",
+      url: "https://www.flickr.com/photos/gfurry/albums"
+    },
+    {
+      title: "SEMA 2015",
+      count: "1,053 Photos",
+      source: "Flickr",
+      url: "https://www.flickr.com/photos/gfurry/albums"
+    },
+    {
+      title: "MYC Fall Regattas",
+      count: "900+ Photos",
+      source: "Flickr",
+      url: "https://www.flickr.com/photos/gfurry/albums"
+    },
+    {
+      title: "Google Photos Feed",
+      count: "Ready to Link → data.js",
+      source: "Google Photos",
+      url: "#how-to-update",
+      isPlaceholder: true
+    }
+  ],
+
+  /* Graphic Design Showcase (Dark Swiss Gallery Band) */
+  designIntro: {
+    quote:
+      "“Designs I have created over the years for various projects, all for free — usually on a short timeline just to help the group or club.”",
+    subnote: "204+ pieces in the Flickr Portfolio archive spanning cycling kits, race posters, vector illustrations, trail maps, and identity explorations."
+  },
+
+  designProjects: [
+    {
+      index: "01",
+      title: "GTI ART — Vector Poster",
+      discipline: "VECTOR ILLUSTRATION · POSTER",
+      client: "Personal Study",
+      year: "PORTFOLIO",
+      image: "https://live.staticflickr.com/65535/51918619065_d8101b13cc_b.jpg",
+      url: "https://www.flickr.com/photos/gfurry/51918619065/",
+      description:
+        "Bold red-and-white automotive poster distilling the silhouette of a Volkswagen GTI into crisp racing stripes and clean typographic balance."
+    },
+    {
+      index: "02",
+      title: "Michiana Velo Cycling Kit",
+      discipline: "APPAREL · IDENTITY",
+      client: "Michiana Velo (#ridelots)",
+      year: "CLUB KIT",
+      image: "https://live.staticflickr.com/5542/11743103983_e02c29483b_b.jpg",
+      url: "https://www.flickr.com/photos/gfurry/11743103983/",
+      description:
+        "Front-and-back technical cycling jersey system pairing deep black and sky-blue panels with kinetic diagonal racing bands in red, orange, and gold."
+    },
+    {
+      index: "03",
+      title: "Tour De NIMBA 100km Poster",
+      discipline: "EVENT POSTER · TRAIL GRAPHICS",
+      client: "NIMBA",
+      year: "2013",
+      image: "https://live.staticflickr.com/65535/51917361787_b22bc9d2f8_b.jpg",
+      url: "https://www.flickr.com/photos/gfurry/51917361787/",
+      description:
+        "Typographic ride poster connecting three Northern Indiana trail systems — Bendix Woods, Rum Village, and Potato Creek — with rhythmic route loops and map pins."
+    }
+  ],
+
+  designArchiveList: [
+    {
+      index: "04",
+      title: "Excelisys Logo Explorations",
+      meta: "IDENTITY · 14 ITERATIONS",
+      note: "Corporate mark and wordmark studies (eX Logo, X1–X15) exploring geometric X constructions.",
+      url: "https://www.flickr.com/photos/gfurry/albums"
+    },
+    {
+      index: "05",
+      title: "Melting Mann Trail Maps & Club Posters",
+      meta: "CARTOGRAPHY · EVENT GRAPHICS",
+      note: "Course maps, Spin Zone jersey concepts, LOVE Biketober Fest, and Split the Mitten race graphics.",
+      url: "https://www.flickr.com/photos/gfurry/albums"
+    },
+    {
+      index: "06",
+      title: "Apple Watch Photo Faces & GF Monograms",
+      meta: "MICRO-LAYOUT · PERSONAL",
+      note: "136 custom-framed watch face compositions designed around crisp time-readability and bold negative space.",
+      url: "https://www.flickr.com/photos/gfurry/albums"
+    }
+  ],
+
+  /* Interests & Hobbies — 6 Structured Swiss Tiles */
+  hobbies: [
+    {
+      index: "01",
+      title: "Cycling & Racing",
+      subtitle: "CX · MTB · GRAVEL · ROAD · FAT TIRE",
+      icon: "cycling",
+      summary:
+        "If it has two wheels and dirt, gravel, snow, or smooth Midwest pavement ahead of it, I’m in. From shooting and racing cyclocross in freezing mud to marathon gravel and fat-tire winter classics.",
+      tags: ["Michiana Velo", "NIMBA Trails", "CX Worlds", "Iceman Cometh", "Barry-Roubaix", "Melting Mann"]
+    },
+    {
+      index: "02",
+      title: "Trails, Peaks & Travel",
+      subtitle: "HIKING · SKIING · KAYAKING",
+      icon: "mountains",
+      summary:
+        "Trading flat Indiana horizons for alpine passes, red-rock desert spires, ski slopes, and walkable European streets — always with a wide lens ready for panoramic light.",
+      tags: ["Flat Iron Trail AZ", "Glacier NP", "Zion", "Telluride", "Sun Valley", "Barcelona"]
+    },
+    {
+      index: "03",
+      title: "Sailing & Lake Life",
+      subtitle: "LAKE MAXINKUCKEE · REGATTAS",
+      icon: "sailing",
+      summary:
+        "Years spent on and around Lake Maxinkuckee — Sunfish races, MYC Fall Regattas, wind shifts, bright Dacron sails, and summer thunderstorms rolling across the water.",
+      tags: ["MYC Fall Regatta", "Sunfish Racing", "Maxinkuckee Sunsets", "Sea Kayaking"]
+    },
+    {
+      index: "04",
+      title: "Driver’s Cars",
+      subtitle: "MIATA · VW GTI · SEMA",
+      icon: "automotive",
+      summary:
+        "A soft spot for lightweight, tactile, fun-to-drive machines and crisp automotive styling — from a 1999 Mazda Miata MX-5 on rural backroads to GTI graphics and SEMA builds.",
+      tags: ["1999 Mazda Miata", "VW GTI", "SEMA Show", "Backroad Drives"]
+    },
+    {
+      index: "05",
+      title: "Optics & Challenges",
+      subtitle: "FAST PRIMES · 365 PROJECTS",
+      icon: "camera",
+      summary:
+        "Appreciating the character of classic Nikkor glass — especially fast manual and D-series primes — alongside self-imposed creative constraints like 365 daily shoots and minimalism studies.",
+      tags: ["Nikon D700", "Nikon S3", "55mm f/1.2", "85mm f/1.4", "Bokeh Wednesday", "365 Challenge"]
+    },
+    {
+      index: "06",
+      title: "Folly & Everyday Light",
+      subtitle: "PORTRAITS · TECH · COMMUNITY",
+      icon: "spark",
+      summary:
+        "Noticing the quiet stuff: Folly chasing the last square of afternoon sun, Midwest sky drama, FileMaker craft, and making useful visual things for friends and local communities.",
+      tags: ["Folly", "Midwest Storms", "FileMaker / Excelisys", "Open Web"]
+    }
+  ],
+
+  /* Around the Internet — Curated Bookmarks & Rabbitholes */
+  bookmarkCategories: [
+    { id: "all", label: "ALL LINKS" },
+    { id: "photography", label: "PHOTOGRAPHY" },
+    { id: "design", label: "GRAPHIC DESIGN" },
+    { id: "cycling", label: "CYCLING & TRAILS" },
+    { id: "cars-outdoors", label: "CARS & OUTDOORS" },
+    { id: "curiosities", label: "CURIOSITIES" }
+  ],
+
+  bookmarks: [
+    {
+      id: "001",
+      title: "The Radavist",
+      domain: "theradavist.com",
+      url: "https://theradavist.com/",
+      category: "cycling",
+      categoryLabel: "CYCLING & TRAILS",
+      note: "The gold standard for cycling photography, gravel/MTB builds, and bike culture stories told with real visual taste."
+    },
+    {
+      id: "002",
+      title: "Fonts In Use",
+      domain: "fontsinuse.com",
+      url: "https://fontsinuse.com/",
+      category: "design",
+      categoryLabel: "GRAPHIC DESIGN",
+      note: "An endlessly browseable independent archive of real-world typography — posters, jerseys, album sleeves, and classic Swiss grids."
+    },
+    {
+      id: "003",
+      title: "The Online Photographer",
+      domain: "theonlinephotographer.typepad.com",
+      url: "https://theonlinephotographer.typepad.com/the_online_photographer/",
+      category: "photography",
+      categoryLabel: "PHOTOGRAPHY",
+      note: "Thoughtful long-form essays on cameras, classic lenses, photo books, and seeing clearly — zero hype, all craft."
+    },
+    {
+      id: "004",
+      title: "NIMBA — Northern Indiana Mountain Bike Association",
+      domain: "nimba-bike.org",
+      url: "https://nimba-bike.org/",
+      category: "cycling",
+      categoryLabel: "CYCLING & TRAILS",
+      note: "Home-turf trail builders keeping Bendix Woods, Rum Village, Potato Creek, and Michiana singletrack dialed."
+    },
+    {
+      id: "005",
+      title: "Petrolicious",
+      domain: "petrolicious.com",
+      url: "https://petrolicious.com/",
+      category: "cars-outdoors",
+      categoryLabel: "CARS & OUTDOORS",
+      note: "Short films and photography celebrating cars built to be driven tastefully — great storytelling for anyone who loves analog machines."
+    },
+    {
+      id: "006",
+      title: "Kottke.org",
+      domain: "kottke.org",
+      url: "https://kottke.org/",
+      category: "curiosities",
+      categoryLabel: "CURIOSITIES",
+      note: "One of the web’s original human-curated link blogs (running since 1998): design, science, photography, and oddball internet gems."
+    },
+    {
+      id: "007",
+      title: "Brand New (UnderConsideration)",
+      domain: "underconsideration.com/brandnew",
+      url: "https://www.underconsideration.com/brandnew/",
+      category: "design",
+      categoryLabel: "GRAPHIC DESIGN",
+      note: "Sharp, honest critiques of identity systems, logo redesigns, and visual craft from around the world."
+    },
+    {
+      id: "008",
+      title: "Magnum Photos",
+      domain: "magnumphotos.com",
+      url: "https://www.magnumphotos.com/",
+      category: "photography",
+      categoryLabel: "PHOTOGRAPHY",
+      note: "Timeless documentary photography, contact sheets, and visual essays — endless fuel for monochrome and street framing."
+    },
+    {
+      id: "009",
+      title: "It’s Nice That",
+      domain: "itsnicethat.com",
+      url: "https://www.itsnicethat.com/",
+      category: "design",
+      categoryLabel: "GRAPHIC DESIGN",
+      note: "Daily visual inspiration across graphic design, illustration, poster art, and photography."
+    },
+    {
+      id: "010",
+      title: "International Typographic Style — Swiss Posters",
+      domain: "typographische-monatsblaetter / swissted.com",
+      url: "https://www.swissted.com/",
+      category: "design",
+      categoryLabel: "GRAPHIC DESIGN",
+      note: "Mike Joyce’s loving tribute to Swiss Modernist grid posters — vivid color blocks, tight Helvetica, and pure geometric discipline."
+    },
+    {
+      id: "011",
+      title: "National Park Service — Glacier & Southwest",
+      domain: "nps.gov",
+      url: "https://www.nps.gov/glac/index.htm",
+      category: "cars-outdoors",
+      categoryLabel: "CARS & OUTDOORS",
+      note: "Trail conditions, backcountry planning, and vintage WPA park poster inspiration for the next mountain road trip."
+    },
+    {
+      id: "012",
+      title: "Flickr — Greg’s Favorites Stream",
+      domain: "flickr.com/photos/gfurry/favorites",
+      url: "https://www.flickr.com/photos/gfurry/favorites",
+      category: "photography",
+      categoryLabel: "PHOTOGRAPHY",
+      note: "1,700+ bookmarked photographs from around the globe: minimalist seascapes, graphic shadows, moody B&W woods, and snowy MTB races."
+    },
+    {
+      id: "013",
+      title: "Escape Collective",
+      domain: "escapecollective.com",
+      url: "https://escapecollective.com/",
+      category: "cycling",
+      categoryLabel: "CYCLING & TRAILS",
+      note: "Member-supported cycling journalism, race photography, and deep tech dives for riders who geek out on bikes."
+    },
+    {
+      id: "014",
+      title: "Marginalian (Brain Pickings)",
+      domain: "themarginalian.org",
+      url: "https://www.themarginalian.org/",
+      category: "curiosities",
+      categoryLabel: "CURIOSITIES",
+      note: "Deep-cut essays on creativity, art, science, and paying attention — the antidote to algorithmic feeds."
+    }
+  ]
+};

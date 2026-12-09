@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Greg Furry — Photography, Graphic Design &amp; Curiosities</title>
+  <meta name="description" content="Personal portfolio and digital shelf of Greg Furry — photography, graphic design, cycling, sailing, outdoors, and interesting corners of the internet." />
+
+  <!-- Swiss Grotesque & Technical Monospace Fonts (graceful system fallbacks offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- ==================== STICKY SWISS MASTHEAD ==================== -->
+  <header class="masthead" id="top">
+    <div class="container masthead-inner">
+      <a href="#top" class="brand" aria-label="Greg Furry — Home">
+        <span class="brand-mark" id="brand-monogram">GF</span>
+        <span class="brand-meta">
+          <span class="brand-name" id="brand-name">GREG FURRY</span>
+          <span class="brand-loc" id="brand-location">GRANGER, INDIANA</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#moment"><span class="nav-num">00</span>Moment</a>
+        <a href="#about"><span class="nav-num">01</span>About</a>
+        <a href="#photography"><span class="nav-num">02</span>Photography</a>
+        <a href="#design"><span class="nav-num">03</span>Design</a>
+        <a href="#hobbies"><span class="nav-num">04</span>Pursuits</a>
+        <a href="#links"><span class="nav-num">05</span>Web</a>
+      </nav>
+
+      <div class="masthead-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle Paper and Darkroom theme">
+          <span class="theme-dot" aria-hidden="true"></span>
+          <span class="theme-label" id="theme-label">DARKROOM</span>
+        </button>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+      <a href="#moment"><span class="nav-num">00</span> Photo of the Moment</a>
+      <a href="#about"><span class="nav-num">01</span> About</a>
+      <a href="#photography"><span class="nav-num">02</span> Photography</a>
+      <a href="#design"><span class="nav-num">03</span> Graphic Design</a>
+      <a href="#hobbies"><span class="nav-num">04</span> Interests &amp; Hobbies</a>
+      <a href="#links"><span class="nav-num">05</span> Around the Web</a>
+      <a href="post.html"><span class="nav-num">+</span> Post from Phone</a>
+      <a href="versions.html"><span class="nav-num">V</span> Versions &amp; Changes</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- ==================== HERO — SWISS POSTER GRID ==================== -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-top-rule">
+          <span class="mono-tag" id="hero-coords">41.7534° N, 86.1108° W · GRANGER, IN</span>
+          <span class="mono-tag accent-tag" id="hero-tagline">PHOTOGRAPHY · GRAPHIC DESIGN · CYCLING · CURIOSITIES</span>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 class="hero-title" aria-label="Greg Furry">
+              <span id="hero-first">GREG</span>
+              <span class="hero-last-row">
+                <span id="hero-last">FURRY</span><span class="hero-period" aria-hidden="true">.</span>
+              </span>
+            </h1>
+
+            <p class="hero-lead" id="hero-lead"></p>
+
+            <div class="hero-cta-row">
+              <a href="#photography" class="btn btn-primary">
+                <span>EXPLORE PHOTOGRAPHY</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+              <a href="#design" class="btn btn-outline">
+                <span>GRAPHIC DESIGN</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href="#links" class="btn btn-ghost">
+                <span>WEB BOOKMARKS</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-stage">
+            <div class="hero-frame" id="hero-frame" role="button" tabindex="0" aria-label="Inspect featured image in lightbox">
+              <img id="hero-image" src="" alt="" />
+              <div class="hero-frame-badge">
+                <span id="hero-slide-index">01 / 04</span>
+                <span>INSPECT ↗</span>
+              </div>
+            </div>
+
+            <div class="hero-caption-bar">
+              <div class="hero-caption-text">
+                <div class="mono-eyebrow" id="hero-slide-cat"></div>
+                <div class="hero-slide-title" id="hero-slide-title"></div>
+                <p class="hero-slide-desc" id="hero-slide-desc"></p>
+              </div>
+              <div class="hero-controls">
+                <button type="button" class="icon-btn" id="hero-prev" aria-label="Previous featured work">←</button>
+                <button type="button" class="icon-btn" id="hero-next" aria-label="Next featured work">→</button>
+              </div>
+            </div>
+            <div class="hero-pips" id="hero-pips" role="tablist" aria-label="Featured works"></div>
+          </div>
+        </div>
+
+        <div class="stats-strip" id="stats-strip" aria-label="Archive highlights"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 00 / PHOTO OF THE MOMENT + VOICE MEMO ==================== -->
+    <section class="section section-moment" id="moment">
+      <div class="container">
+        <div class="section-header section-header-split">
+          <div class="section-header-left">
+            <div class="section-index">00</div>
+            <div class="section-heading-wrap">
+              <p class="mono-eyebrow">LIVE FIELD DISPATCH · PHOTO + VOICE MEMO</p>
+              <h2 class="section-title">Photo of the Moment</h2>
+            </div>
+          </div>
+
+          <a href="post.html" class="btn btn-outline btn-compact">
+            <span>POST FROM PHONE</span>
+            <span aria-hidden="true">+</span>
+          </a>
+        </div>
+
+        <div id="moment-stage" class="moment-stage">
+          <div class="moment-loading mono-eyebrow">CHECKING LATEST DISPATCH…</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 01 / ABOUT & LINEAGE ==================== -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-index">01</div>
+          <div class="section-heading-wrap">
+            <p class="mono-eyebrow">PROFILE &amp; LINEAGE</p>
+            <h2 class="section-title">About Me</h2>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-bio">
+            <div id="bio-paragraphs" class="prose"></div>
+            <div class="social-bar" id="about-social-links"></div>
+          </div>
+
+          <aside class="lineage-card">
+            <div class="lineage-media" id="lineage-media" role="button" tabindex="0" aria-label="Inspect Uncle Wally's Nikon S3 photograph">
+              <img id="lineage-photo" src="" alt="Vintage Nikon S3 rangefinder camera" loading="lazy" />
+              <span class="media-corner-tag">NIKON S3 · ZEISS SONNAR</span>
+            </div>
+            <div class="lineage-body">
+              <p class="mono-eyebrow accent-text" id="lineage-eyebrow"></p>
+              <h3 class="lineage-title" id="lineage-title"></h3>
+              <p class="lineage-story" id="lineage-story"></p>
+
+              <dl class="kit-table" id="kit-table"></dl>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 02 / PHOTOGRAPHY ==================== -->
+    <section class="section" id="photography">
+      <div class="container">
+        <div class="section-header section-header-split">
+          <div class="section-header-left">
+            <div class="section-index">02</div>
+            <div class="section-heading-wrap">
+              <p class="mono-eyebrow">CURATED ARCHIVE · FLICKR + GOOGLE PHOTOS</p>
+              <h2 class="section-title">Photography</h2>
+            </div>
+          </div>
+
+          <div class="view-switcher" role="group" aria-label="Gallery layout mode">
+            <button type="button" class="view-btn is-active" data-view="grid" id="view-grid-btn">GRID</button>
+            <button type="button" class="view-btn" data-view="index" id="view-index-btn">INDEX</button>
+          </div>
+        </div>
+
+        <div class="filter-bar" id="photo-filters" role="tablist" aria-label="Filter photographs by theme"></div>
+
+        <div class="photo-gallery" id="photo-gallery" data-view="grid"></div>
+
+        <!-- Album Index Shelf -->
+        <div class="albums-block">
+          <div class="sub-rule">
+            <span class="mono-eyebrow">SELECTED ALBUMS &amp; SERIES</span>
+            <a href="https://www.flickr.com/photos/gfurry/albums" target="_blank" rel="noopener noreferrer" class="mono-link">
+              VIEW ALL 224 ON FLICKR ↗
+            </a>
+          </div>
+          <div class="albums-grid" id="albums-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 03 / GRAPHIC DESIGN (DARK SWISS BAND) ==================== -->
+    <section class="section section-dark" id="design">
+      <div class="container">
+        <div class="section-header section-header-split">
+          <div class="section-header-left">
+            <div class="section-index">03</div>
+            <div class="section-heading-wrap">
+              <p class="mono-eyebrow">POSTERS · KITS · VECTOR · IDENTITY</p>
+              <h2 class="section-title">Graphic Design</h2>
+            </div>
+          </div>
+
+          <a href="https://www.flickr.com/photos/gfurry/albums" target="_blank" rel="noopener noreferrer" class="btn btn-dark-outline">
+            <span>FULL PORTFOLIO ALBUM</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="design-statement">
+          <blockquote id="design-quote"></blockquote>
+          <p id="design-subnote" class="design-subnote"></p>
+        </div>
+
+        <div class="design-grid" id="design-grid"></div>
+
+        <div class="design-archive">
+          <div class="sub-rule sub-rule-dark">
+            <span class="mono-eyebrow">MORE FROM THE ARCHIVE</span>
+            <span class="mono-eyebrow">CLUBS · LOGOS · MAPS · WATCH FACES</span>
+          </div>
+          <div class="design-archive-list" id="design-archive-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 04 / INTERESTS & HOBBIES ==================== -->
+    <section class="section" id="hobbies">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-index">04</div>
+          <div class="section-heading-wrap">
+            <p class="mono-eyebrow">OFF THE CLOCK · WHAT KEEPS ME MOVING</p>
+            <h2 class="section-title">Interests &amp; Hobbies</h2>
+          </div>
+        </div>
+
+        <div class="hobbies-grid" id="hobbies-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 05 / AROUND THE INTERNET ==================== -->
+    <section class="section" id="links">
+      <div class="container">
+        <div class="section-header section-header-split">
+          <div class="section-header-left">
+            <div class="section-index">05</div>
+            <div class="section-heading-wrap">
+              <p class="mono-eyebrow">CURATED BOOKMARKS &amp; FIELD NOTES</p>
+              <h2 class="section-title">Around the Internet</h2>
+            </div>
+          </div>
+
+          <div class="links-count mono-tag" id="links-count">14 / 14 LINKS</div>
+        </div>
+
+        <div class="links-toolbar">
+          <div class="filter-bar filter-bar-compact" id="bookmark-filters" role="tablist" aria-label="Filter web bookmarks"></div>
+          <div class="search-wrap">
+            <label for="bookmark-search" class="sr-only">Search bookmarks</label>
+            <input type="search" id="bookmark-search" class="search-input" placeholder="Search sites, domains, or notes..." autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="bookmarks-list" id="bookmarks-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ARCHITECTURAL SWISS FOOTER ==================== -->
+  <footer class="footer" id="how-to-update">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <div class="footer-monogram">GF<span class="accent-text">.</span></div>
+          <p class="footer-tagline">
+            Greg Furry — Granger, Indiana.<br />
+            Photography, graphic design, bikes, lakes, and good corners of the web.
+          </p>
+        </div>
+
+        <div class="footer-links-col">
+          <p class="mono-eyebrow">ELSEWHERE</p>
+          <ul class="footer-link-list" id="footer-links"></ul>
+        </div>
+
+        <div class="footer-note-col">
+          <p class="mono-eyebrow">FEEDING THIS SITE</p>
+          <p class="footer-note">
+            Zero build tools, zero frameworks. Every photograph, Flickr/Google Photos album, graphic design piece, hobby, and bookmark lives in <code>data.js</code>. Edit that one file and refresh.
+          </p>
+          <div class="footer-note-actions">
+            <a href="post.html" class="mono-link">POST FROM PHONE +</a>
+            <a href="versions.html" class="mono-link">VERSIONS &amp; CHANGES ↗</a>
+            <a href="#top" class="back-to-top">BACK TO TOP ↑</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="current-year"></span> GREG FURRY</span>
+        <span>
+          <a href="versions.html" class="mono-link" id="site-version-badge">v1.2.0 · CHANGELOG</a>
+          &nbsp;·&nbsp; SWISS GRID EDITION
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FULL-SCREEN SWISS LIGHTBOX ==================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-shell">
+      <div class="lightbox-topbar">
+        <span class="mono-tag" id="lightbox-counter">01 / 15</span>
+        <div class="lightbox-top-actions">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="lightbox-source-link" id="lightbox-source-link">
+            OPEN ORIGINAL ↗
+          </a>
+          <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close lightbox">ESC ✕</button>
+        </div>
+      </div>
+
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous image">←</button>
+        <figure class="lightbox-figure">
+          <img id="lightbox-img" src="" alt="" />
+        </figure>
+        <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next image">→</button>
+      </div>
+
+      <div class="lightbox-meta">
+        <div>
+          <p class="mono-eyebrow accent-text" id="lightbox-eyebrow"></p>
+          <h3 class="lightbox-title" id="lightbox-title"></h3>
+        </div>
+        <p class="lightbox-desc" id="lightbox-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Single data file first (works via file:// and any static host), then app logic -->
+  <script src="data.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+  <script type="module" src="moments.js"></script>
+</body>
+</html>

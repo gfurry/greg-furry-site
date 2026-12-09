@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Post Moment — Greg Furry</title>
+  <meta name="description" content="Mobile field dispatch studio for posting a Photo of the Moment + Voice Memo to gregfurry.web.app." />
+
+  <!-- Pin to iPhone / Android Home Screen -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="GF Moment" />
+  <meta name="theme-color" content="#E62B1E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a href="index.html" class="brand" aria-label="Back to Greg Furry home">
+        <span class="brand-mark">GF</span>
+        <span class="brand-meta">
+          <span class="brand-name">FIELD DISPATCH</span>
+          <span class="brand-loc">PHOTO + VOICE MEMO</span>
+        </span>
+      </a>
+
+      <div class="masthead-actions">
+        <a href="index.html" class="btn btn-ghost btn-compact">← VIEW SITE</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle Paper and Darkroom theme">
+          <span class="theme-dot" aria-hidden="true"></span>
+          <span class="theme-label" id="theme-label">DARKROOM</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="subpage-main">
+    <div class="container subpage-narrow">
+      <div class="subpage-head">
+        <p class="mono-eyebrow accent-text">● MOBILE COMPOSER · SPARK PLAN</p>
+        <h1 class="subpage-title">Post a Moment<span class="accent-text">.</span></h1>
+        <p class="subpage-lead">
+          Snap or pick a photo from your phone, record a short voice memo right in the browser, and publish straight to <strong>gregfurry.web.app</strong>.
+        </p>
+      </div>
+
+      <!-- Auth Gate -->
+      <section class="studio-card" id="auth-card">
+        <div class="studio-card-head">
+          <span class="mono-tag">01 / OWNER SIGN-IN</span>
+          <span class="mono-tag accent-text" id="auth-status-badge">LOCKED</span>
+        </div>
+        <div class="studio-card-body" id="auth-body">
+          <p class="studio-help">
+            Publishing is locked to <strong>gfurry@gmail.com</strong> via Google Sign-In so visitors can browse and listen, while only you can post or remove dispatches.
+          </p>
+          <button type="button" class="btn btn-primary btn-block" id="google-signin-btn">
+            <span>SIGN IN WITH GOOGLE</span>
+            <span aria-hidden="true">→</span>
+          </button>
+          <p class="studio-error" id="auth-error" hidden></p>
+        </div>
+      </section>
+
+      <!-- Composer (revealed when signed in as owner) -->
+      <form class="composer-stack" id="composer-form" hidden>
+        <!-- Signed-in bar -->
+        <div class="owner-bar">
+          <span class="mono-tag">SIGNED IN AS <strong id="owner-email-label">gfurry@gmail.com</strong></span>
+          <button type="button" class="mono-link btn-link-reset" id="signout-btn">SIGN OUT</button>
+        </div>
+
+        <!-- Step 1: Photo -->
+        <section class="studio-card">
+          <div class="studio-card-head">
+            <span class="mono-tag">01 / PHOTO OF THE MOMENT</span>
+            <span class="mono-tag" id="photo-stats">NO PHOTO SELECTED</span>
+          </div>
+          <div class="studio-card-body">
+            <label class="photo-dropzone" id="photo-dropzone" for="photo-input">
+              <input type="file" id="photo-input" accept="image/*" class="sr-only" />
+              <img id="photo-preview" src="" alt="Selected photo preview" hidden />
+              <div class="photo-dropzone-prompt" id="photo-prompt">
+                <span class="dropzone-plus">+</span>
+                <span class="dropzone-label">TAP TO SNAP OR CHOOSE PHOTO</span>
+                <span class="mono-eyebrow">AUTO-RESIZED TO CRISP 1400PX JPEG</span>
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <!-- Step 2: Voice Memo -->
+        <section class="studio-card">
+          <div class="studio-card-head">
+            <span class="mono-tag">02 / VOICE MEMO (OPTIONAL · UP TO 60S)</span>
+            <span class="mono-tag accent-text" id="rec-timer">00:00 / 01:00</span>
+          </div>
+          <div class="studio-card-body">
+            <div class="recorder-controls">
+              <button type="button" class="rec-btn" id="rec-toggle-btn">
+                <span class="rec-dot" aria-hidden="true"></span>
+                <span id="rec-btn-label">START RECORDING</span>
+              </button>
+
+              <label class="btn btn-outline audio-upload-btn" for="audio-file-input">
+                <span>UPLOAD AUDIO</span>
+                <input type="file" id="audio-file-input" accept="audio/*" class="sr-only" />
+              </label>
+            </div>
+
+            <div class="level-meter" aria-hidden="true">
+              <div class="level-meter-fill" id="level-meter-fill"></div>
+            </div>
+
+            <div class="audio-preview-wrap" id="audio-preview-wrap" hidden>
+              <audio id="audio-preview" controls playsinline></audio>
+              <div class="audio-preview-meta">
+                <span class="mono-eyebrow" id="audio-stats">READY</span>
+                <button type="button" class="mono-link btn-link-reset" id="audio-clear-btn">REMOVE MEMO</button>
+              </div>
+            </div>
+
+            <p class="studio-error" id="rec-error" hidden></p>
+          </div>
+        </section>
+
+        <!-- Step 3: Caption & Location -->
+        <section class="studio-card">
+          <div class="studio-card-head">
+            <span class="mono-tag">03 / DETAILS</span>
+            <button type="button" class="mono-link btn-link-reset" id="gps-btn">USE LOCATION</button>
+          </div>
+          <div class="studio-card-body field-stack">
+            <div class="field">
+              <label for="moment-title-input" class="mono-eyebrow">TITLE</label>
+              <input type="text" id="moment-title-input" class="studio-input" placeholder="e.g. Golden hour over Bendix Woods" maxlength="100" required />
+            </div>
+
+            <div class="field">
+              <label for="moment-location-input" class="mono-eyebrow">LOCATION (OPTIONAL)</label>
+              <input type="text" id="moment-location-input" class="studio-input" placeholder="e.g. Granger, IN" maxlength="80" />
+            </div>
+
+            <div class="field">
+              <label for="moment-caption-input" class="mono-eyebrow">SHORT NOTE (OPTIONAL)</label>
+              <textarea id="moment-caption-input" class="studio-input studio-textarea" rows="3" placeholder="Quick context behind the moment..." maxlength="400"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <button type="submit" class="btn btn-primary btn-block btn-large" id="publish-btn">
+          <span id="publish-btn-label">PUBLISH TO GREGFURRY.WEB.APP</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+
+        <div class="studio-banner" id="publish-banner" hidden></div>
+      </form>
+
+      <!-- Published Moments Manager -->
+      <section class="studio-card manager-card" id="manager-card" hidden>
+        <div class="studio-card-head">
+          <span class="mono-tag">PUBLISHED MOMENTS</span>
+          <span class="mono-tag" id="manager-count">0</span>
+        </div>
+        <div class="manager-list" id="manager-list"></div>
+      </section>
+
+      <div class="tip-strip">
+        <p class="mono-eyebrow">IPHONE HOME SCREEN TIP</p>
+        <p>Open <strong>gregfurry.web.app/post.html</strong> in Safari → tap <strong>Share</strong> → <strong>Add to Home Screen</strong> for one-tap posting anytime.</p>
+      </div>
+    </div>
+  </main>
+
+  <script src="firebase-config.js"></script>
+  <script type="module" src="post.js"></script>
+</body>
+</html>
