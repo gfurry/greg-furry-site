@@ -22,15 +22,13 @@ A zero-build static website built in plain HTML, CSS, and vanilla JavaScript —
    ```
    After that, open **https://gregfurry.web.app/post.html** on your phone, tap **Share → Add to Home Screen**, sign in with `gfurry@gmail.com`, and post anytime!
 
-## Working From Any Computer (GitHub + Auto-Deploy)
-1. Create an empty repository on [github.com/new](https://github.com/new) (e.g. `greg-furry-site`).
-2. Push this local Git repo to GitHub:
-   ```bash
-   git remote add origin https://github.com/<your-username>/greg-furry-site.git
-   git push -u origin main
-   ```
-3. Optional auto-deploy on every GitHub commit:
-   Run `npx firebase-tools init hosting:github` (or add the `FIREBASE_SERVICE_ACCOUNT_GREGFURRY` secret in GitHub → Settings → Secrets → Actions). Then even editing `data.js` directly in GitHub's web editor automatically updates https://gregfurry.web.app!
+## Working From Any Computer (GitHub + Auto-Deploy Active)
+This repository lives at **https://github.com/gfurry/greg-furry-site** and automatically deploys to **https://gregfurry.web.app** whenever you push to `main` (or edit `data.js` directly in GitHub's web editor from any computer or iPad!).
+
+To clone onto another computer:
+```bash
+git clone https://github.com/gfurry/greg-furry-site.git
+```
 
 ## Manual Deploy Anytime
 ```bash
