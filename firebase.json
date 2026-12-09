@@ -11,6 +11,7 @@
       "firestore.rules",
       "firestore.indexes.json",
       "README.md",
+      "AGENTS.md",
       ".gitignore",
       ".git/**",
       ".github/**",

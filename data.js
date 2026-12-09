@@ -16,10 +16,32 @@
  */
 
 window.SITE_DATA = {
-  siteVersion: "v1.2.0",
+  siteVersion: "v1.2.1",
 
   /* Complete revision ledger displayed on versions.html */
   changelog: [
+    {
+      version: "v1.2.1",
+      date: "DEC 08, 2026",
+      title: "Portable Project Guide & Active GitHub Auto-Deploy",
+      summary:
+        "Connected GitHub Actions continuous deployment to gregfurry.web.app and added a portable AGENTS.md project guide so any computer cloning this repo inherits the full design system and workflows.",
+      tags: ["AUTO-DEPLOY", "DOCS", "PORTABLE CONTEXT"],
+      changes: [
+        {
+          type: "INFRA",
+          text: "Connected gfurry/greg-furry-site to Firebase Hosting via GitHub Actions so every commit to main automatically deploys live to gregfurry.web.app."
+        },
+        {
+          type: "INFRA",
+          text: "Enabled Google Sign-In and Cloud Firestore (nam5, free Spark plan) and released owner-locked firestore.rules for phone posting."
+        },
+        {
+          type: "FEATURE",
+          text: "Added portable AGENTS.md project rules file to the repository so future Antigravity sessions on any computer automatically know the Swiss design rules, data.js structure, and changelog workflow."
+        }
+      ]
+    },
     {
       version: "v1.2.0",
       date: "DEC 08, 2026",
