@@ -137,7 +137,7 @@
             </div>
           </div>
 
-          <a href="post.html" class="btn btn-outline btn-compact">
+          <a href="post.html?tab=moment" class="btn btn-outline btn-compact">
             <span>POST FROM PHONE</span>
             <span aria-hidden="true">+</span>
           </a>
@@ -159,13 +159,13 @@
                 This live slot is wired for quick dispatches straight from Greg’s phone — a candid photo of the moment paired with a short voice memo you can play right here.
               </p>
               <div class="moment-empty-actions">
-                <a href="post.html" class="btn btn-primary">
+                <a href="post.html?tab=moment" class="btn btn-primary">
                   <span>POST FROM PHONE</span>
                   <span aria-hidden="true">→</span>
                 </a>
-                <a href="versions.html" class="btn btn-outline">
-                  <span>VIEW VERSIONS</span>
-                  <span aria-hidden="true">↗</span>
+                <a href="post.html?tab=gallery" class="btn btn-outline">
+                  <span>ADD TO GALLERY</span>
+                  <span aria-hidden="true">+</span>
                 </a>
               </div>
             </div>
@@ -224,6 +224,9 @@
             <button type="button" class="btn btn-primary btn-compact" id="photo-play-show-btn">
               <span>▶ PLAY SLIDESHOW</span>
             </button>
+            <a href="post.html?tab=gallery&amp;section=landscapes" class="btn btn-outline btn-compact" id="photo-add-btn">
+              <span>+ ADD PHOTO</span>
+            </a>
             <div class="view-switcher" role="group" aria-label="Gallery layout mode">
               <button type="button" class="view-btn is-active" data-view="grid" id="view-grid-btn">GRID</button>
               <button type="button" class="view-btn" data-view="index" id="view-index-btn">INDEX</button>
@@ -266,6 +269,9 @@
             <button type="button" class="btn btn-primary btn-compact" id="design-play-show-btn">
               <span>▶ PLAY SLIDESHOW</span>
             </button>
+            <a href="post.html?tab=gallery&amp;section=design" class="btn btn-dark-outline btn-compact">
+              <span>+ ADD DESIGN</span>
+            </a>
             <div class="view-switcher view-switcher-dark" role="group" aria-label="Design layout mode">
               <button type="button" class="view-btn is-active" data-view="grid" id="design-grid-btn">GRID</button>
               <button type="button" class="view-btn" data-view="slideshow" id="design-slideshow-btn">SLIDESHOW</button>

@@ -17,6 +17,8 @@
   }
 
   const SPEEDS = [4000, 5500, 8000];
+  const basePhotos = [...data.photos];
+  const baseDesignProjects = [...data.designProjects];
 
   /* ==================== STATE ==================== */
   const state = {
@@ -586,6 +588,11 @@
     container.querySelectorAll(".filter-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.photoCategory = btn.dataset.cat;
+        const addBtn = $("#photo-add-btn");
+        if (addBtn) {
+          const targetSec = state.photoCategory === "all" ? "landscapes" : state.photoCategory;
+          addBtn.href = `post.html?tab=gallery&section=${encodeURIComponent(targetSec)}`;
+        }
         renderPhotoFilters();
         renderPhotos();
       });
@@ -1163,6 +1170,59 @@
 
     sections.forEach((sec) => observer.observe(sec));
   }
+
+  /* ==================== MERGE LIVE FIRESTORE GALLERY ITEMS ==================== */
+  window.mergeLiveGalleryItems = function (liveItems) {
+    if (!Array.isArray(liveItems) || !liveItems.length) return;
+
+    const livePhotos = [];
+    const liveDesigns = [];
+
+    for (const item of liveItems) {
+      if (!item || !item.image) continue;
+      if (item.section === "design") {
+        liveDesigns.push({
+          title: item.title || "Untitled Design",
+          discipline: item.discipline || item.categoryLabel || "GRAPHIC DESIGN",
+          client: item.client || item.location || "Personal Study",
+          year: item.year || String(new Date().getFullYear()),
+          image: item.image,
+          url: item.sourceUrl || "post.html?tab=gallery&section=design",
+          description: item.description || ""
+        });
+      } else {
+        livePhotos.push({
+          id: `live-${item.id}`,
+          title: item.title || "Untitled Photo",
+          category: item.section || "landscapes",
+          categoryLabel: item.categoryLabel || (item.section || "PHOTO").toUpperCase(),
+          album: item.album || "Live Studio",
+          year: item.year || String(new Date().getFullYear()),
+          location: item.location || "Northern Indiana",
+          orientation: item.orientation || "landscape",
+          image: item.image,
+          sourceUrl: item.sourceUrl || "",
+          source: item.source || "Upload",
+          description: item.description || ""
+        });
+      }
+    }
+
+    if (livePhotos.length) {
+      data.photos = [...livePhotos, ...basePhotos];
+      renderPhotoFilters();
+      renderPhotos();
+    }
+
+    if (liveDesigns.length) {
+      const merged = [...liveDesigns, ...baseDesignProjects].map((d, i) => ({
+        ...d,
+        index: String(i + 1).padStart(2, "0")
+      }));
+      data.designProjects = merged;
+      renderDesign();
+    }
+  };
 
   /* ==================== BOOT ==================== */
   initTheme();

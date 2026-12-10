@@ -292,21 +292,36 @@
   }
 
   try {
-    const q = fbFs.query(
+    const momentsQ = fbFs.query(
       fbFs.collection(db, "moments"),
       fbFs.orderBy("createdAt", "desc"),
       fbFs.limit(8)
     );
-    const snapshot = await Promise.race([
-      fbFs.getDocs(q),
-      new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), 5000))
+    const galleryQ = fbFs.query(
+      fbFs.collection(db, "galleryItems"),
+      fbFs.orderBy("createdAt", "desc"),
+      fbFs.limit(100)
+    );
+
+    const [momentsSnap, gallerySnap] = await Promise.race([
+      Promise.all([
+        fbFs.getDocs(momentsQ).catch(() => null),
+        fbFs.getDocs(galleryQ).catch(() => null)
+      ]),
+      new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), 6000))
     ]);
-    moments = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
-    if (moments.length) {
+
+    if (momentsSnap && momentsSnap.docs.length) {
+      moments = momentsSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
       activeIndex = 0;
       renderActiveMoment();
     }
+
+    if (gallerySnap && gallerySnap.docs.length && typeof window.mergeLiveGalleryItems === "function") {
+      const liveItems = gallerySnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      window.mergeLiveGalleryItems(liveItems);
+    }
   } catch {
-    // Keep the built-in Swiss Standby Card cleanly rendered
+    // Keep the built-in Swiss Standby Card and static data.js gallery cleanly rendered
   }
 })();

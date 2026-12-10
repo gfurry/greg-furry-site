@@ -16,10 +16,36 @@
  */
 
 window.SITE_DATA = {
-  siteVersion: "v1.4.1",
+  siteVersion: "v1.5.0",
 
   /* Complete revision ledger displayed on versions.html */
   changelog: [
+    {
+      version: "v1.5.0",
+      date: "DEC 10, 2026",
+      title: "Visual Add-to-Section Publish Studio (Upload or Paste Flickr Links)",
+      summary:
+        "Added a no-code visual uploader right inside Publish Studio (post.html) so Greg can drop photos from his phone/computer or paste any Flickr photo URL directly into any Photography section or Graphic Design — live immediately with no Git or data.js edits.",
+      tags: ["PUBLISH STUDIO", "NO-CODE UPLOAD", "FLICKR LINK FETCH"],
+      changes: [
+        {
+          type: "FEATURE",
+          text: "Upgraded post.html into a two-tab Publish Studio: 01 / ADD TO SECTION (Landscapes, Night, Minimal, Cycling & Sailing, Machines & Life, or Graphic Design) and 02 / MOMENT + VOICE MEMO."
+        },
+        {
+          type: "FEATURE",
+          text: "Added drag-and-drop / multi-select photo uploads (auto-resized to crisp 1600px JPEG with automatic Wide/Landscape/Portrait detection) AND one-click Flickr photo link fetching via JSONP oEmbed."
+        },
+        {
+          type: "FEATURE",
+          text: "Added context-aware + ADD PHOTO and + ADD DESIGN shortcuts directly in the homepage toolbars that pre-select the current section, plus live move-between-sections and delete management."
+        },
+        {
+          type: "INFRA",
+          text: "Added owner-locked galleryItems collection to firestore.rules and live Firestore gallery merging inside moments.js and app.js (100% free Firebase Spark plan)."
+        }
+      ]
+    },
     {
       version: "v1.4.1",
       date: "DEC 09, 2026",

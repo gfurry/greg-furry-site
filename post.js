@@ -1,8 +1,9 @@
 /**
- * GREG FURRY — MOBILE FIELD DISPATCH STUDIO (post.html)
- * Handles Google Sign-In (owner-only), client-side image resizing, in-browser
- * voice memo recording (Safari AAC + Chrome/Android Opus), publishing to Firestore,
- * and managing/deleting published moments.
+ * GREG FURRY — PUBLISH STUDIO (post.html)
+ * Two tabs locked to gfurry@gmail.com:
+ *   01 / ADD TO SECTION — Upload single/multiple photos OR paste a Flickr/image link
+ *        directly into any Photography section or Graphic Design (Firestore `galleryItems`).
+ *   02 / MOMENT + VOICE MEMO — Post Photo of the Moment + recorded voice memo (`moments` + `momentAudio`).
  */
 import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {
@@ -19,6 +20,7 @@ import {
   collection,
   doc,
   setDoc,
+  updateDoc,
   deleteDoc,
   query,
   orderBy,
@@ -30,9 +32,16 @@ import {
 const $ = (sel) => document.querySelector(sel);
 const OWNER_EMAIL = (window.OWNER_EMAIL || "gfurry@gmail.com").toLowerCase();
 const MAX_RECORD_SECONDS = 60;
-const MAX_AUDIO_BYTES = 700 * 1024; // ~700 KB raw -> fits safely under 1 MiB Firestore doc
+const MAX_AUDIO_BYTES = 700 * 1024;
 
-/* Theme toggle is handled inline in post.html so it works even offline */
+const SECTIONS = {
+  landscapes: { label: "Landscapes & Travel", badge: "LANDSCAPES & TRAVEL", short: "LANDSCAPES" },
+  night: { label: "Night & Weather", badge: "NIGHT & WEATHER", short: "NIGHT" },
+  minimal: { label: "Minimal & B&W", badge: "MINIMAL & B&W", short: "MINIMAL" },
+  sports: { label: "Cycling & Sailing", badge: "CYCLING & SAILING", short: "CYCLING" },
+  life: { label: "Machines & Life", badge: "MACHINES & LIFE", short: "MACHINES" },
+  design: { label: "Graphic Design", badge: "GRAPHIC DESIGN", short: "DESIGN" }
+};
 
 /* ==================== FIREBASE INIT ==================== */
 const app = getApps().length ? getApps()[0] : initializeApp(window.FIREBASE_CONFIG);
@@ -41,8 +50,15 @@ const db = getFirestore(app);
 const provider = new GoogleAuthProvider();
 provider.setCustomParameters({ prompt: "select_account" });
 
-/* ==================== COMPOSER STATE ==================== */
+/* ==================== STATE ==================== */
 const state = {
+  activeTab: "gallery",
+  gallerySection: "landscapes",
+  galleryQueue: [], // [{ id, image, sourceUrl, source, title, width, height, orientation, kb }]
+  galleryManagerFilter: "all",
+  galleryDocs: [],
+
+  // Moment state
   photoDataUrl: "",
   photoWidth: 0,
   photoHeight: 0,
@@ -67,10 +83,38 @@ const esc = (str) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
+function detectOrientation(w, h) {
+  if (!w || !h) return "landscape";
+  const ratio = w / h;
+  if (ratio >= 1.72) return "wide";
+  if (ratio <= 0.9) return "portrait";
+  return "landscape";
+}
+
+function cleanFilenameTitle(name) {
+  return String(name || "")
+    .replace(/\.[^.]+$/, "")
+    .replace(/[-_]+/g, " ")
+    .trim();
+}
+
 function showAuthError(msg) {
   const el = $("#auth-error");
   el.textContent = msg;
   el.hidden = !msg;
+}
+
+function showGalleryError(msg) {
+  const el = $("#gallery-error");
+  el.textContent = msg;
+  el.hidden = !msg;
+}
+
+function showGalleryBanner(html, type = "ok") {
+  const el = $("#gallery-banner");
+  el.className = `studio-banner is-${type}`;
+  el.innerHTML = html;
+  el.hidden = false;
 }
 
 function showRecError(msg) {
@@ -85,6 +129,58 @@ function showBanner(msg, type = "ok") {
   el.innerHTML = msg;
   el.hidden = false;
 }
+
+/* ==================== URL PARAMS & TABS ==================== */
+function setTab(tab) {
+  state.activeTab = tab === "moment" ? "moment" : "gallery";
+  $("#tab-gallery-btn").classList.toggle("is-active", state.activeTab === "gallery");
+  $("#tab-moment-btn").classList.toggle("is-active", state.activeTab === "moment");
+  $("#tab-gallery-btn").setAttribute("aria-selected", String(state.activeTab === "gallery"));
+  $("#tab-moment-btn").setAttribute("aria-selected", String(state.activeTab === "moment"));
+  $("#panel-gallery").hidden = state.activeTab !== "gallery";
+  $("#panel-moment").hidden = state.activeTab !== "moment";
+}
+
+function setGallerySection(sec) {
+  if (!SECTIONS[sec]) sec = "landscapes";
+  state.gallerySection = sec;
+  const info = SECTIONS[sec];
+
+  document.querySelectorAll(".section-pick-btn").forEach((btn) => {
+    btn.classList.toggle("is-active", btn.dataset.section === sec);
+  });
+
+  $("#gallery-section-badge").textContent = info.badge;
+  $("#gallery-publish-label").textContent = `PUBLISH TO ${info.badge}`;
+
+  const isDesign = sec === "design";
+  $("#g-location-label").textContent = isDesign ? "CLIENT / CLUB" : "LOCATION";
+  $("#g-location-input").placeholder = isDesign ? "e.g. Michiana Velo / NIMBA / Personal" : "e.g. Granger, IN";
+  $("#g-album-label").textContent = isDesign ? "DISCIPLINE" : "ALBUM / SERIES";
+  $("#g-album-input").placeholder = isDesign ? "e.g. POSTER · VECTOR · KIT" : "e.g. Google Photos / Summer 2026";
+}
+
+(function initParamsAndTabs() {
+  const params = new URLSearchParams(window.location.search);
+  const tabParam = params.get("tab");
+  const secParam = params.get("section");
+
+  if (tabParam === "moment") setTab("moment");
+  else if (tabParam === "gallery" || secParam) setTab("gallery");
+  else setTab("gallery");
+
+  if (secParam && SECTIONS[secParam]) setGallerySection(secParam);
+  else setGallerySection("landscapes");
+
+  $("#g-year-input").value = String(new Date().getFullYear());
+
+  $("#tab-gallery-btn").addEventListener("click", () => setTab("gallery"));
+  $("#tab-moment-btn").addEventListener("click", () => setTab("moment"));
+
+  document.querySelectorAll(".section-pick-btn").forEach((btn) => {
+    btn.addEventListener("click", () => setGallerySection(btn.dataset.section));
+  });
+})();
 
 /* ==================== AUTH ==================== */
 getRedirectResult(auth).catch((err) => {
@@ -102,10 +198,6 @@ $("#google-signin-btn").addEventListener("click", async () => {
       } catch (redirErr) {
         showAuthError(redirErr.message);
       }
-    } else if (err.code === "auth/configuration-not-found" || err.code === "auth/operation-not-allowed") {
-      showAuthError(
-        "Enable Google Sign-In once in your Firebase Console (Authentication → Sign-in method → Google) and try again."
-      );
     } else if (err.code !== "auth/popup-closed-by-user") {
       showAuthError(err.message);
     }
@@ -118,8 +210,7 @@ onAuthStateChanged(auth, (user) => {
   if (!user) {
     $("#auth-card").hidden = false;
     $("#auth-status-badge").textContent = "LOCKED";
-    $("#composer-form").hidden = true;
-    $("#manager-card").hidden = true;
+    $("#studio-workspace").hidden = true;
     return;
   }
 
@@ -127,9 +218,8 @@ onAuthStateChanged(auth, (user) => {
   if (email !== OWNER_EMAIL) {
     $("#auth-card").hidden = false;
     $("#auth-status-badge").textContent = "WRONG ACCOUNT";
-    showAuthError(`Signed in as ${user.email}. Only ${OWNER_EMAIL} can publish moments.`);
-    $("#composer-form").hidden = true;
-    $("#manager-card").hidden = true;
+    showAuthError(`Signed in as ${user.email}. Only ${OWNER_EMAIL} can publish.`);
+    $("#studio-workspace").hidden = true;
     signOut(auth);
     return;
   }
@@ -137,37 +227,13 @@ onAuthStateChanged(auth, (user) => {
   showAuthError("");
   $("#auth-card").hidden = true;
   $("#owner-email-label").textContent = user.email;
-  $("#composer-form").hidden = false;
-  $("#manager-card").hidden = false;
+  $("#studio-workspace").hidden = false;
+  loadGalleryItems();
   loadPublishedMoments();
 });
 
-/* ==================== PHOTO RESIZE & COMPRESS ==================== */
-$("#photo-input").addEventListener("change", async (e) => {
-  const file = e.target.files?.[0];
-  if (!file) return;
-
-  $("#photo-stats").textContent = "COMPRESSING…";
-  try {
-    const resized = await compressImage(file, 1400, 0.82);
-    state.photoDataUrl = resized.dataUrl;
-    state.photoWidth = resized.width;
-    state.photoHeight = resized.height;
-
-    const preview = $("#photo-preview");
-    preview.src = resized.dataUrl;
-    preview.hidden = false;
-    $("#photo-prompt").hidden = true;
-
-    const kb = Math.round((resized.dataUrl.length * 3) / 4 / 1024);
-    $("#photo-stats").textContent = `${resized.width}×${resized.height} · ${kb} KB`;
-  } catch (err) {
-    $("#photo-stats").textContent = "ERROR LOADING PHOTO";
-    showBanner(`Could not process image: ${esc(err.message)}`, "err");
-  }
-});
-
-function compressImage(file, maxDim, quality) {
+/* ==================== IMAGE COMPRESSION HELPER ==================== */
+function compressImage(file, maxDim = 1600, quality = 0.84, maxBytes = 680 * 1024) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onerror = () => reject(new Error("Could not read photo file."));
@@ -193,12 +259,16 @@ function compressImage(file, maxDim, quality) {
 
         let q = quality;
         let dataUrl = canvas.toDataURL("image/jpeg", q);
-        // Ensure payload stays safely under 650 KB for fast page loads & Firestore headroom
-        while (dataUrl.length > 650 * 1024 && q > 0.5) {
+        while (dataUrl.length > maxBytes && q > 0.5) {
           q -= 0.08;
           dataUrl = canvas.toDataURL("image/jpeg", q);
         }
-        resolve({ dataUrl, width, height });
+        resolve({
+          dataUrl,
+          width,
+          height,
+          kb: Math.round((dataUrl.length * 3) / 4 / 1024)
+        });
       };
       img.src = reader.result;
     };
@@ -206,15 +276,412 @@ function compressImage(file, maxDim, quality) {
   });
 }
 
-/* ==================== VOICE MEMO RECORDER ==================== */
+/* ==================== FLICKR JSONP OEMBED + DIRECT IMAGE PROBE ==================== */
+function fetchFlickrJsonp(flickrUrl) {
+  return new Promise((resolve, reject) => {
+    const cbName = `gfFlickrCb_${Date.now()}_${Math.floor(Math.random() * 9999)}`;
+    const script = document.createElement("script");
+    const timer = setTimeout(() => {
+      cleanup();
+      reject(new Error("Flickr lookup timed out. Check that the photo is public."));
+    }, 8000);
+
+    function cleanup() {
+      clearTimeout(timer);
+      delete window[cbName];
+      script.remove();
+    }
+
+    window[cbName] = (payload) => {
+      cleanup();
+      if (!payload || !payload.url) {
+        reject(new Error("Could not find a public image at that Flickr URL."));
+        return;
+      }
+      resolve(payload);
+    };
+
+    script.onerror = () => {
+      cleanup();
+      reject(new Error("Could not fetch Flickr photo info — check that the photo is public."));
+    };
+
+    script.src = `https://www.flickr.com/services/oembed/?format=json&jsoncallback=${cbName}&url=${encodeURIComponent(flickrUrl)}`;
+    document.head.appendChild(script);
+  });
+}
+
+function probeDirectImage(url) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve({ width: img.naturalWidth, height: img.naturalHeight });
+    img.onerror = () => reject(new Error("Could not load an image from that URL."));
+    img.src = url;
+  });
+}
+
+/* ==================== TAB 1: ADD TO SECTION LOGIC ==================== */
+function renderGalleryQueue() {
+  const el = $("#gallery-queue");
+  const stats = $("#gallery-queue-stats");
+  stats.textContent = `${state.galleryQueue.length} READY`;
+
+  if (!state.galleryQueue.length) {
+    el.hidden = true;
+    el.innerHTML = "";
+    return;
+  }
+
+  el.hidden = false;
+  el.innerHTML = state.galleryQueue
+    .map(
+      (item, idx) => `
+    <div class="queue-row">
+      <img src="${esc(item.image)}" alt="${esc(item.title)}" class="queue-thumb" />
+      <div class="queue-info">
+        <input type="text" class="queue-title-input" data-q-idx="${idx}" value="${esc(item.title)}" placeholder="Photo title" />
+        <div class="mono-eyebrow">
+          ${esc(item.source.toUpperCase())} · ${item.width}×${item.height} · ${esc(item.orientation.toUpperCase())}${item.kb ? ` · ${item.kb} KB` : ""}
+        </div>
+      </div>
+      <select class="queue-orient-select" data-q-orient="${idx}" aria-label="Frame orientation">
+        <option value="landscape" ${item.orientation === "landscape" ? "selected" : ""}>LANDSCAPE</option>
+        <option value="wide" ${item.orientation === "wide" ? "selected" : ""}>WIDE (2-COL)</option>
+        <option value="portrait" ${item.orientation === "portrait" ? "selected" : ""}>PORTRAIT</option>
+      </select>
+      <button type="button" class="manager-delete-btn" data-q-remove="${idx}">✕</button>
+    </div>`
+    )
+    .join("");
+
+  el.querySelectorAll(".queue-title-input").forEach((inp) => {
+    inp.addEventListener("input", () => {
+      state.galleryQueue[Number(inp.dataset.qIdx)].title = inp.value;
+    });
+  });
+
+  el.querySelectorAll(".queue-orient-select").forEach((sel) => {
+    sel.addEventListener("change", () => {
+      state.galleryQueue[Number(sel.dataset.qOrient)].orientation = sel.value;
+    });
+  });
+
+  el.querySelectorAll("[data-q-remove]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.galleryQueue.splice(Number(btn.dataset.qRemove), 1);
+      renderGalleryQueue();
+    });
+  });
+
+  if (state.galleryQueue.length === 1 && !$("#g-title-input").value.trim()) {
+    $("#g-title-input").value = state.galleryQueue[0].title;
+  }
+}
+
+async function handleGalleryFiles(files) {
+  showGalleryError("");
+  const list = Array.from(files || []).filter((f) => f.type.startsWith("image/"));
+  if (!list.length) return;
+
+  $("#gallery-queue-stats").textContent = `PROCESSING ${list.length}…`;
+  for (const file of list) {
+    try {
+      const res = await compressImage(file, 1600, 0.84);
+      state.galleryQueue.push({
+        image: res.dataUrl,
+        sourceUrl: "",
+        source: "Upload",
+        title: cleanFilenameTitle(file.name) || "Untitled Photo",
+        width: res.width,
+        height: res.height,
+        orientation: detectOrientation(res.width, res.height),
+        kb: res.kb
+      });
+    } catch (err) {
+      showGalleryError(`Skipped ${file.name}: ${err.message}`);
+    }
+  }
+  renderGalleryQueue();
+}
+
+$("#gallery-file-input").addEventListener("change", (e) => {
+  handleGalleryFiles(e.target.files);
+  e.target.value = "";
+});
+
+// Drag-and-drop support on desktop
+const dropzone = $("#gallery-dropzone");
+["dragenter", "dragover"].forEach((ev) => {
+  dropzone.addEventListener(ev, (e) => {
+    e.preventDefault();
+    dropzone.classList.add("is-dragover");
+  });
+});
+["dragleave", "drop"].forEach((ev) => {
+  dropzone.addEventListener(ev, (e) => {
+    e.preventDefault();
+    dropzone.classList.remove("is-dragover");
+  });
+});
+dropzone.addEventListener("drop", (e) => {
+  handleGalleryFiles(e.dataTransfer?.files);
+});
+
+$("#gallery-fetch-btn").addEventListener("click", async () => {
+  showGalleryError("");
+  const raw = $("#gallery-url-input").value.trim();
+  if (!raw) return;
+
+  const btn = $("#gallery-fetch-btn");
+  btn.disabled = true;
+  btn.textContent = "FETCHING…";
+
+  try {
+    const isFlickrPage = /flickr\.com\/photos\/|flic\.kr\/p\//i.test(raw);
+    if (isFlickrPage) {
+      const info = await fetchFlickrJsonp(raw);
+      const orient = detectOrientation(info.width, info.height);
+      state.galleryQueue.push({
+        image: info.url,
+        sourceUrl: raw,
+        source: "Flickr",
+        title: info.title || "Flickr Photograph",
+        width: info.width || 1024,
+        height: info.height || 680,
+        orientation: orient,
+        kb: 0
+      });
+      if (!$("#g-title-input").value.trim() && info.title) {
+        $("#g-title-input").value = info.title;
+      }
+      if (!$("#g-album-input").value.trim() && state.gallerySection !== "design") {
+        $("#g-album-input").value = "Flickr";
+      }
+    } else {
+      const dims = await probeDirectImage(raw);
+      state.galleryQueue.push({
+        image: raw,
+        sourceUrl: raw,
+        source: "Web Link",
+        title: $("#g-title-input").value.trim() || "Added Photo",
+        width: dims.width,
+        height: dims.height,
+        orientation: detectOrientation(dims.width, dims.height),
+        kb: 0
+      });
+    }
+
+    $("#gallery-url-input").value = "";
+    renderGalleryQueue();
+  } catch (err) {
+    showGalleryError(err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "FETCH LINK";
+  }
+});
+
+$("#gallery-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  showGalleryError("");
+
+  if (!state.galleryQueue.length) {
+    showGalleryError("Upload at least one photo or fetch a Flickr/image link first.");
+    return;
+  }
+
+  const sec = state.gallerySection;
+  const secInfo = SECTIONS[sec];
+  const formTitle = $("#g-title-input").value.trim();
+  const year = $("#g-year-input").value.trim() || String(new Date().getFullYear());
+  const location = $("#g-location-input").value.trim() || (sec === "design" ? "Personal Study" : "Northern Indiana");
+  const album = $("#g-album-input").value.trim() || (sec === "design" ? "GRAPHIC DESIGN" : secInfo.label);
+  const description = $("#g-desc-input").value.trim();
+
+  const btn = $("#gallery-publish-btn");
+  btn.disabled = true;
+  $("#gallery-publish-label").textContent = `PUBLISHING ${state.galleryQueue.length} ITEM(S)…`;
+
+  try {
+    const itemsToSave = [...state.galleryQueue];
+    for (let i = 0; i < itemsToSave.length; i++) {
+      const item = itemsToSave[i];
+      const finalTitle =
+        itemsToSave.length === 1 && formTitle
+          ? formTitle
+          : item.title || formTitle || `${secInfo.label} Photo`;
+
+      const ref = doc(collection(db, "galleryItems"));
+      await setDoc(ref, {
+        section: sec,
+        categoryLabel: sec === "design" ? album.toUpperCase() : secInfo.badge,
+        title: finalTitle,
+        location,
+        client: location,
+        album,
+        discipline: album.toUpperCase(),
+        year,
+        orientation: item.orientation,
+        image: item.image,
+        sourceUrl: item.sourceUrl || "",
+        source: item.source || "Upload",
+        description: description || `${finalTitle} — added to ${secInfo.label}.`,
+        authorEmail: auth.currentUser.email,
+        createdAt: serverTimestamp()
+      });
+    }
+
+    const targetAnchor = sec === "design" ? "index.html#design" : "index.html#photography";
+    showGalleryBanner(
+      `Published ${itemsToSave.length} photo${itemsToSave.length > 1 ? "s" : ""} to <strong>${esc(secInfo.label)}</strong>! <a href="${targetAnchor}" class="mono-link">View live on gregfurry.web.app ↗</a>`,
+      "ok"
+    );
+
+    state.galleryQueue = [];
+    renderGalleryQueue();
+    $("#g-title-input").value = "";
+    $("#g-desc-input").value = "";
+
+    await loadGalleryItems();
+  } catch (err) {
+    console.error(err);
+    showGalleryBanner(`Publish failed (${esc(err.code || err.message)}).`, "err");
+  } finally {
+    btn.disabled = false;
+    $("#gallery-publish-label").textContent = `PUBLISH TO ${secInfo.badge}`;
+  }
+});
+
+async function loadGalleryItems() {
+  try {
+    const q = query(collection(db, "galleryItems"), orderBy("createdAt", "desc"), limit(100));
+    const snap = await getDocs(q);
+    state.galleryDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    $("#gallery-manager-count").textContent = `${state.galleryDocs.length} TOTAL`;
+    renderGalleryManagerFilters();
+    renderGalleryManagerList();
+  } catch (err) {
+    $("#gallery-manager-list").innerHTML = `<div class="manager-empty">Could not load items (${esc(err.code || err.message)}).</div>`;
+  }
+}
+
+function renderGalleryManagerFilters() {
+  const bar = $("#gallery-manager-filters");
+  const keys = ["all", ...Object.keys(SECTIONS)];
+  bar.innerHTML = keys
+    .map((k) => {
+      const label = k === "all" ? "ALL" : SECTIONS[k].short;
+      const count = k === "all" ? state.galleryDocs.length : state.galleryDocs.filter((d) => d.section === k).length;
+      const active = state.galleryManagerFilter === k;
+      return `<button type="button" class="filter-btn ${active ? "is-active" : ""}" data-mf="${k}">${label} <span class="filter-count">${count}</span></button>`;
+    })
+    .join("");
+
+  bar.querySelectorAll("[data-mf]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.galleryManagerFilter = btn.dataset.mf;
+      renderGalleryManagerFilters();
+      renderGalleryManagerList();
+    });
+  });
+}
+
+function renderGalleryManagerList() {
+  const list = $("#gallery-manager-list");
+  const items =
+    state.galleryManagerFilter === "all"
+      ? state.galleryDocs
+      : state.galleryDocs.filter((d) => d.section === state.galleryManagerFilter);
+
+  if (!items.length) {
+    list.innerHTML = `<div class="manager-empty">No added photos in this section yet — upload one or paste a Flickr link above!</div>`;
+    return;
+  }
+
+  list.innerHTML = items
+    .map(
+      (item) => `
+    <div class="manager-row">
+      <img src="${esc(item.image)}" alt="${esc(item.title)}" class="manager-thumb" loading="lazy" />
+      <div class="manager-info">
+        <div class="manager-title">${esc(item.title)}</div>
+        <div class="mono-eyebrow">${esc((item.source || "UPLOAD").toUpperCase())} · ${esc(item.year || "")} · ${esc((item.orientation || "landscape").toUpperCase())}</div>
+      </div>
+      <select class="manager-section-select" data-move-id="${esc(item.id)}" aria-label="Move to section">
+        ${Object.entries(SECTIONS)
+          .map(
+            ([key, info]) =>
+              `<option value="${key}" ${item.section === key ? "selected" : ""}>${esc(info.short)}</option>`
+          )
+          .join("")}
+      </select>
+      <button type="button" class="manager-delete-btn" data-g-delete="${esc(item.id)}">DELETE</button>
+    </div>`
+    )
+    .join("");
+
+  list.querySelectorAll("[data-move-id]").forEach((sel) => {
+    sel.addEventListener("change", async () => {
+      const id = sel.dataset.moveId;
+      const nextSec = sel.value;
+      sel.disabled = true;
+      try {
+        await updateDoc(doc(db, "galleryItems", id), {
+          section: nextSec,
+          categoryLabel: SECTIONS[nextSec].badge
+        });
+        await loadGalleryItems();
+      } catch (err) {
+        alert(`Move failed: ${err.message}`);
+        sel.disabled = false;
+      }
+    });
+  });
+
+  list.querySelectorAll("[data-g-delete]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const id = btn.dataset.gDelete;
+      if (!confirm("Remove this photo from your live website?")) return;
+      btn.disabled = true;
+      btn.textContent = "…";
+      try {
+        await deleteDoc(doc(db, "galleryItems", id));
+        await loadGalleryItems();
+      } catch (err) {
+        alert(`Delete failed: ${err.message}`);
+        btn.disabled = false;
+        btn.textContent = "DELETE";
+      }
+    });
+  });
+}
+
+/* ==================== TAB 2: PHOTO OF THE MOMENT + VOICE MEMO ==================== */
+$("#photo-input").addEventListener("change", async (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+
+  $("#photo-stats").textContent = "COMPRESSING…";
+  try {
+    const resized = await compressImage(file, 1400, 0.82, 650 * 1024);
+    state.photoDataUrl = resized.dataUrl;
+    state.photoWidth = resized.width;
+    state.photoHeight = resized.height;
+
+    const preview = $("#photo-preview");
+    preview.src = resized.dataUrl;
+    preview.hidden = false;
+    $("#photo-prompt").hidden = true;
+    $("#photo-stats").textContent = `${resized.width}×${resized.height} · ${resized.kb} KB`;
+  } catch (err) {
+    $("#photo-stats").textContent = "ERROR LOADING PHOTO";
+    showBanner(`Could not process image: ${esc(err.message)}`, "err");
+  }
+});
+
 function pickAudioMimeType() {
   if (typeof MediaRecorder === "undefined") return "";
-  const candidates = [
-    "audio/webm;codecs=opus",
-    "audio/mp4",
-    "audio/webm",
-    "audio/ogg;codecs=opus"
-  ];
+  const candidates = ["audio/webm;codecs=opus", "audio/mp4", "audio/webm", "audio/ogg;codecs=opus"];
   return candidates.find((type) => MediaRecorder.isTypeSupported(type)) || "";
 }
 
@@ -285,9 +752,7 @@ async function startRecording() {
 
       const blob = new Blob(state.audioChunks, { type: state.audioMimeType });
       if (blob.size > MAX_AUDIO_BYTES) {
-        showRecError(
-          `Voice memo is ${Math.round(blob.size / 1024)} KB (limit ~700 KB). Please record a shorter clip.`
-        );
+        showRecError(`Voice memo is ${Math.round(blob.size / 1024)} KB (limit ~700 KB). Please record a shorter clip.`);
         return;
       }
 
@@ -295,7 +760,6 @@ async function startRecording() {
       setAudioPreview(dataUrl, durationSec, blob.size, state.audioMimeType);
     };
 
-    /* Real-time Swiss level meter */
     try {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       const ctx = new AudioCtx();
@@ -360,9 +824,7 @@ $("#audio-file-input").addEventListener("change", async (e) => {
   const file = e.target.files?.[0];
   if (!file) return;
   if (file.size > MAX_AUDIO_BYTES) {
-    showRecError(
-      `Audio file is ${Math.round(file.size / 1024)} KB — please keep voice memos under 700 KB (~60s).`
-    );
+    showRecError(`Audio file is ${Math.round(file.size / 1024)} KB — please keep voice memos under 700 KB (~60s).`);
     return;
   }
   const dataUrl = await blobToDataUrl(file);
@@ -397,7 +859,6 @@ $("#audio-clear-btn").addEventListener("click", () => {
   updateTimerDisplay(0);
 });
 
-/* ==================== OPTIONAL GPS HELPER ==================== */
 $("#gps-btn").addEventListener("click", () => {
   if (!navigator.geolocation) return;
   $("#gps-btn").textContent = "LOCATING…";
@@ -415,7 +876,6 @@ $("#gps-btn").addEventListener("click", () => {
   );
 });
 
-/* ==================== PUBLISH TO FIRESTORE ==================== */
 $("#composer-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   if (!state.photoDataUrl) {
@@ -463,12 +923,8 @@ $("#composer-form").addEventListener("submit", async (e) => {
       });
     }
 
-    showBanner(
-      `Published! <a href="index.html#moment" class="mono-link">View live on gregfurry.web.app ↗</a>`,
-      "ok"
-    );
+    showBanner(`Published! <a href="index.html#moment" class="mono-link">View live on gregfurry.web.app ↗</a>`, "ok");
 
-    // Reset form for next dispatch
     $("#composer-form").reset();
     state.photoDataUrl = "";
     state.audioDataUrl = "";
@@ -483,17 +939,13 @@ $("#composer-form").addEventListener("submit", async (e) => {
     await loadPublishedMoments();
   } catch (err) {
     console.error(err);
-    showBanner(
-      `Could not publish (${esc(err.code || err.message)}). Make sure Cloud Firestore is enabled and security rules are deployed.`,
-      "err"
-    );
+    showBanner(`Could not publish (${esc(err.code || err.message)}).`, "err");
   } finally {
     btn.disabled = false;
-    $("#publish-btn-label").textContent = "PUBLISH TO GREGFURRY.WEB.APP";
+    $("#publish-btn-label").textContent = "PUBLISH MOMENT TO GREGFURRY.WEB.APP";
   }
 });
 
-/* ==================== MANAGE PUBLISHED MOMENTS ==================== */
 async function loadPublishedMoments() {
   const list = $("#manager-list");
   try {
@@ -543,6 +995,6 @@ async function loadPublishedMoments() {
       });
     });
   } catch (err) {
-    list.innerHTML = `<div class="manager-empty">Firestore isn't enabled yet (${esc(err.code || err.message)}).</div>`;
+    list.innerHTML = `<div class="manager-empty">Could not load moments (${esc(err.code || err.message)}).</div>`;
   }
 }
